@@ -1,11 +1,19 @@
 import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
-import { createProductSchema, uploadProductImagesSchema, displayProductsDepartmentsQuerySchema } from "@/utils/validateData";
+import { 
+    createProductSchema, 
+    uploadProductImagesSchema, 
+    displayProductsDepartmentsQuerySchema, 
+    searchSuggestionsQuerySchema,
+    searchResultsQuerySchema
+} from "@/utils/validateData";
 import { ResponseErrorSchema } from "@/types/response";
 import { SucessResponseProductSchema, SucessUploadImageResponseSchema } from "@/types/products/product";
 import createProductController from "@/controllers/products/register/createProduct";
 import displayProductsDepartmentsController from "@/controllers/products/read/displayProductsDepartments";
 import displayProductsHomeController from "@/controllers/products/read/displayProductsHome";
+import displayResultsInSearchController from "@/controllers/products/read/search/displayResultsInSearch";
+import displayResultsSearchInPageController from "@/controllers/products/read/search/displayResultsSearchInPage";
 import uploadImagesProductController from "@/controllers/products/register/uploadImagesProduct";
 
 const ProductRoutes = async (fastify: FastifyInstance, options: FastifyPluginOptions) => {
@@ -42,6 +50,39 @@ const ProductRoutes = async (fastify: FastifyInstance, options: FastifyPluginOpt
             )
         },
         { prefix: "/display" }
+    );
+
+    app.register(
+        async (searchRoutes) => {
+            const searchApp = searchRoutes.withTypeProvider<ZodTypeProvider>();
+
+            searchApp.get("/suggestions", 
+                {
+                    schema: {
+                        querystring: searchSuggestionsQuerySchema,
+                    },
+                },
+                (request, reply) => displayResultsInSearchController(
+                    request.query,
+                    reply,
+                    fastify.supabase
+                ),
+            );
+
+            searchApp.get("/results",
+                {
+                    schema: {
+                        querystring: searchResultsQuerySchema
+                    },
+                },
+                (request, reply) => displayResultsSearchInPageController(
+                    request.query,
+                    reply,
+                    fastify.supabase,
+                ),
+            );
+        },
+        { prefix: "/search" }
     );
 };
 

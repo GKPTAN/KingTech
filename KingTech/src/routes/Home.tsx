@@ -13,6 +13,8 @@ import { CardMode } from "@/types/products";
 import BannerCarrossel from "@/components/layout/banners/BannerCarrossel";
 import CarrosselOffers from "@/components/layout/CarrosselOffers";
 import SkeletonSlider from "@/components/layout/loading/SkeletonSlider";
+import SkeletonSuperOffer from "@/components/layout/example/SkeletonSuperOffer";
+import SuperOffer from "@/components/layout/example/SuperOffer";
 
 import "@/style/Home.css";
 import "@/style/responsive/routes/Home/Home.responsive.css";
@@ -103,6 +105,13 @@ const Home = () => {
             className="banner_promotions"
           />
         </div>
+
+        {isPending ? (
+          <SkeletonSuperOffer />
+        ): (
+          <SuperOffer />
+        )}
+        
         {isPending ? (
           <SkeletonSlider slidesNumber={slidesToShow}/>
         ) : isError ? (

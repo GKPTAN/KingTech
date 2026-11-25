@@ -4,23 +4,26 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { AuthProvider } from './context/AuthContext';
+import App from './App';
+import Account from './routes/Account';
+import Admin from './routes/Admin';
 import AppAdmin from './AppAdmin';
 import AuthGuard from './context/AuthGuard';
-import Account from './routes/Account';
 import Cart from './routes/Cart';
+import Dashboard from './pages/account/Dashboard';
+import DepartmentPage from './pages/departments/DepartmentPage';
 import Departments from './routes/Departments';
 import Error404 from './routes/Error404';
 import Favorites from './routes/Favorites';
 import Home from './routes/Home';
-import Support from './routes/Support';
-import Admin from './routes/Admin';
 import Login from './pages/account/Login';
-import Registro from './pages/account/Registro';
-import Dashboard from './pages/account/Dashboard';
 import ProductPage from './routes/ProductPage';
-import DepartmentPage from './pages/departments/DepartmentPage';
+import Registro from './pages/account/Registro';
+import ResultSearch from './pages/search/ResultSearch';
+import Support from './routes/Support';
+
+import ExamplePage from '@/pages/product/ExamplePage';
 import './index.css';
-import App from './App';
 
 const router = createBrowserRouter([
   {
@@ -81,6 +84,14 @@ const router = createBrowserRouter([
       {
         path: "/product/:id/:name",
         element: <ProductPage />,
+      },
+      {
+        path: "/product/big_offer_example",
+        element: <ExamplePage />,
+      },
+      {
+        path: "/search",
+        element: <ResultSearch />
       }
     ],
   },

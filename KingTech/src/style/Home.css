@@ -26,3 +26,171 @@ h2 {
     height: 300px;
     margin: 20px 0;
 }
+
+/* Exemplo de card */
+
+/* Home.css */
+.super-offer {
+  position: relative;
+  width: 100%;
+  margin: 2rem 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(249, 203, 64, 0.2), transparent 34%),
+    linear-gradient(125deg, #012b29 0%, #064a43 58%, #087b68 100%);
+  box-shadow: 0 18px 45px rgba(1, 43, 41, 0.2);
+}
+
+.super-offer__content {
+  position: relative;
+  z-index: 1;
+}
+
+.super-offer__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #f9cb40;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.super-offer__title {
+  margin: 0.5rem 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.super-offer__urgency {
+  margin: 0.6rem 0 1.5rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.super-offer__product {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  max-width: 900px;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+}
+
+.super-offer__image {
+  display: grid;
+  min-height: 220px;
+  place-items: center;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.super-offer__image img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 240px;
+  object-fit: contain;
+}
+
+.super-offer__details h3 {
+  margin: 0.8rem 0;
+  color: #fff;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.super-offer__badge {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  color: #012b29;
+  background: #f9cb40;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.super-offer__old-price {
+  margin: 1rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  text-decoration: line-through;
+}
+
+.super-offer__price {
+  margin: 0.1rem 0;
+  color: #f9cb40;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.super-offer__payment {
+  margin: 0.4rem 0 1.25rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.super-offer__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1.2rem;
+  border-radius: 10px;
+  color: #012b29;
+  background: #f9cb40;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.super-offer__button:hover {
+  transform: translateY(-2px);
+  background: #ffda69;
+}
+
+.super-offer__button span {
+  font-size: 1.25rem;
+}
+
+.super-offer__decoration {
+  position: absolute;
+  right: -1rem;
+  bottom: -3rem;
+  color: rgba(255, 255, 255, 0.045);
+  font-size: clamp(5rem, 16vw, 12rem);
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .super-offer__product {
+    grid-template-columns: 1fr;
+  }
+
+  .super-offer__image {
+    min-height: 170px;
+  }
+
+  .super-offer__image img {
+    max-height: 190px;
+  }
+
+  .super-offer__button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

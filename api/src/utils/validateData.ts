@@ -86,6 +86,21 @@ export const displayProductsDepartmentsQuerySchema = z.object({
 
 export type DisplayProductsDepartmentsQuery = z.infer<typeof displayProductsDepartmentsQuerySchema>;
 
+export const searchSuggestionsQuerySchema = z.object({
+  q: z.string().trim().min(2).max(100),
+  limit: z.coerce.number().int().min(1).max(10).default(5),
+});
+
+export type SearchSuggestionsQuery = z.infer<typeof searchSuggestionsQuerySchema>;
+
+export const searchResultsQuerySchema = z.object({
+  q: z.string().trim().min(2).max(100),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(20).default(20)
+});
+
+export type SearchResultsQuery = z.infer<typeof searchResultsQuerySchema>;
+
 const validDepartments = Object.keys(departmentsData) as [string, ...string[]];
 const validSubcategories = Object.values(departmentsData).flatMap(dept => dept.subcategories.map(sub => sub.slug)) as [string, ...string[]];
 

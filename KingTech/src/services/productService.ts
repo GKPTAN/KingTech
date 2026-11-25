@@ -20,6 +20,15 @@ export interface CarouselProduct {
   price: number;
 }
 
+export interface SuggestionSearchProduct {
+  id: string;
+  name: string;
+}
+
+export interface SearchResultProduct extends CarouselProduct {
+  subcategory: string;
+}
+
 export interface HomeProductsResponse {
   data: {
     flash: CarouselProduct[];
@@ -34,6 +43,25 @@ export interface DepartmentProductsResponse {
     products: CarouselProduct[];
     totalCount: number;
   }
+}
+
+export interface SearchProductsResponse {
+  data: {
+    products: SearchResultProduct[];
+    totalCount: number;
+  };
+};
+
+export interface SearchSuggestionsResponse {
+  data: {
+    products: SuggestionSearchProduct[];
+  }
+}
+
+interface SearchProductsParams {
+  term: string;
+  page?: number;
+  limit?: number;
 }
 
 interface DepartmentsInfo {
@@ -153,7 +181,59 @@ export const useProductService = () => {
         technicalError: false
       };
     };
-  }, [])
+  }, []);
 
-  return { createProduct, uploadProductImages, getProductsForHome, getProductsForDepartments };
+  const searchProducts = useCallback(
+    async ({
+      term,
+      page = 1,
+      limit = 20,
+    }: SearchProductsParams): Promise<SucessApiResponse<SearchProductsResponse> | ErrorApiResponse> => {
+      try {
+        const response = await AxiosConfig.get("product/search/results", {
+          params: {
+            q: term.trim(),
+            page,
+            limit,
+          },
+        });
+
+        return response.data;
+      } catch (error: unknown) {
+        const err = error as AxiosError<ErrorApiResponse>;
+        console.error("Erro ao pesquisar produtos: ", err);
+
+        return {
+        error: true,
+        message: err.response?.data.message || "Erro ao conectar com o servidor, tente novamente mais tarde",
+        technicalError: false
+      };
+      }
+    }, []);
+
+    const getSearchSuggestions = useCallback( async (
+      term: string,
+      limit?: 5,
+    ): Promise<SucessApiResponse<SearchSuggestionsResponse> | ErrorApiResponse> => {
+        try {
+          const response = await AxiosConfig.get("product/search/suggestions", {
+            params: {
+              q: term.trim(),
+              limit
+            },
+          });
+
+          return response.data;
+        } catch (error: unknown) {
+          const err = error as AxiosError<ErrorApiResponse>;
+          console.error("Erro ao buscar sugestões: ", err);
+
+          return {
+            error: true,
+            message: err.response?.data.message || "Erro ao conectar com o servidor, tente novamente mais tarde",
+            technicalError: false
+          }
+     }}, []);
+
+  return { createProduct, uploadProductImages, getProductsForHome, getProductsForDepartments, searchProducts, getSearchSuggestions };
 };
