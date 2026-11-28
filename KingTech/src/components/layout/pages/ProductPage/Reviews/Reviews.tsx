@@ -14,6 +14,14 @@ interface ReviewsProps {
   product: Partial<Product>;
 }
 
+const example = {
+    5: 70,
+    4: 50,
+    3: 39,
+    2: 27,
+    1: 14,
+};
+
 const Reviews = ({product}: ReviewsProps) => {
   const [filter, setFilter] = useState<ReviewSortOrder>(ReviewSortOrder.RECENT);
 
@@ -36,9 +44,9 @@ const Reviews = ({product}: ReviewsProps) => {
     <section className="reviews" id="reviews">
       <h2>Avaliações</h2>
       <ReviewSummary
-        rating={product.rating ?? 0}
-        numberRating={product.number_rating ?? 0}
-        breakdown={product.composition_rating ?? []}
+        rating={product.rating ?? 4.2}
+        numberRating={product.number_rating ?? 200}
+        breakdown={product.composition_rating ?? example}
       />
       <ReviewFilters onFilterChange={setFilter}/>
       <ReviewComments comments={sortComments(product.review_comments ?? [], filter)} />

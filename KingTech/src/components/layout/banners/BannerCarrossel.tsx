@@ -9,6 +9,8 @@ import SliderSlick from "react-slick/lib/slider";
 
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
+import AdminOnly from "@/components/AdminOnly";
+
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "@/style/components/layout/Banner.css";
@@ -111,9 +113,11 @@ const BannerCarrossel = ({ banners, className }: BannerCarrosselProps) => {
               </div>
             ))}
           </Slider>
-          <span className="edit-adm">
-            <MdEdit fill="#000" size={mediaQuery} />
-          </span>
+          <AdminOnly>
+            <span className="edit-adm">
+              <MdEdit fill="#000" size={mediaQuery} />
+            </span>
+          </AdminOnly>
         </div>
       )}
     </>

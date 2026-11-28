@@ -58,7 +58,7 @@ app.register(fastifyCookie, {
     secret: secret
 });
 app.register(AuthRoutes, { prefix: "/auth" });
-app.register(ProductRoutes, { prefix: "/product" });
+app.register(ProductRoutes, { prefix: "/products" });
 app.decorate('supabase', supabase);
 
 app.setErrorHandler((error: FastifyError, request, reply) => {

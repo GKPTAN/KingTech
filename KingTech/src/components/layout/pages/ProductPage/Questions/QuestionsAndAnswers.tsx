@@ -20,7 +20,7 @@ interface AnswerProps {
 
 interface QuestionsAndAnswersProps {
   maxQuestions: number;
-  questions: {
+  questions?: {
     id: number;
     text: string;
     answers: Answer[];

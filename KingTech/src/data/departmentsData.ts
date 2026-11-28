@@ -370,7 +370,7 @@ export const product: Product = {
   descount: "10%",
   price_in_card_store: 2979.89,
   price_part_in_card_store: 3145.44,
-  discount_pix: "25%",
+  descount_pix: "25%",
   price_pix: 2483.24,
   specs: {
     "Nome": "AMD Radeon™ RX 9060 XT",
@@ -501,4 +501,5 @@ export const product: Product = {
       comment: "Cumpre o prometido, Vou comprar outros produtos da mesma marca",
     },
   ],
+  created_at: "25/01/2026"
 };

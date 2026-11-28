@@ -175,7 +175,7 @@ const ProductPage = () => {
             <span className="price-pix">
               No Pix: {" "}
               {(product?.price_pix && formatarMoeda(product.price_pix)) ?? ""}{" "}
-              <span className="discount-pix">-{product.discount_pix ?? ""}</span>
+              <span className="discount-pix">-{product.descount_pix ?? ""}</span>
             </span>
             <a href="#payment-methods" className="see-more-payments">
               Ver mais opções de pagamento

@@ -8,6 +8,7 @@ import type { ErrorApiResponse, SucessApiResponse } from "@/types/api";
 import type { AxiosError } from "axios";
 import type { CreateProduct } from "@/types/products";
 import type { Department, Subcategory } from "@/data/departmentsData";
+import type { Product } from "@/types/products";
 import type { UploadedFile } from "@/components/layout/form/ImageUploader";
 import type { UploadImageResponse } from "@/types/products";
 
@@ -18,6 +19,16 @@ export interface CarouselProduct {
   alt: string;
   prevPrice: number | null;
   price: number;
+}
+
+type ProductOfPage = Omit<Product, 'section' | 'created_at' | "review_comments" | "rating" | "number_rating" | "composition_rating">;
+
+export interface ProductData extends ProductOfPage {};
+
+export interface ProductDataResponse {
+  data: {
+    product: ProductData | null;
+  }
 }
 
 export interface SuggestionSearchProduct {
@@ -84,7 +95,7 @@ export const useProductService = () => {
         formData.append("images", image.file);
       });
 
-      const response = await AxiosConfig.post(`product/upload`, formData, {
+      const response = await AxiosConfig.post(`products/upload`, formData, {
         headers: {
           "Content-Type": "multipart/form-data"
         }
@@ -114,7 +125,7 @@ export const useProductService = () => {
 
   const createProduct = async (product: CreateProduct): Promise<SucessApiResponse | ErrorApiResponse> => {
     try {
-      const response = await AxiosConfig.post(`product/create`, product);
+      const response = await AxiosConfig.post(`products/create`, product);
 
       setGlobalStatus("sucess");
       setTimeout(() => {
@@ -139,7 +150,7 @@ export const useProductService = () => {
 
   const getProductsForHome = useCallback(async (): Promise<SucessApiResponse<HomeProductsResponse> | ErrorApiResponse> => {
     try {
-      const response = await AxiosConfig.get(`product/display/home`);
+      const response = await AxiosConfig.get(`products/display/home`);
 
       return response.data;
     } catch (error: unknown) {
@@ -161,7 +172,7 @@ export const useProductService = () => {
     limit
   }: DepartmentsInfo): Promise<SucessApiResponse<DepartmentProductsResponse> | ErrorApiResponse> => {
     try {
-      const response = await AxiosConfig.get(`product/display/department`, {
+      const response = await AxiosConfig.get(`products/display/department`, {
         params: {
           department,
           subcategory,
@@ -190,7 +201,7 @@ export const useProductService = () => {
       limit = 20,
     }: SearchProductsParams): Promise<SucessApiResponse<SearchProductsResponse> | ErrorApiResponse> => {
       try {
-        const response = await AxiosConfig.get("product/search/results", {
+        const response = await AxiosConfig.get("products/search/results", {
           params: {
             q: term.trim(),
             page,
@@ -216,7 +227,7 @@ export const useProductService = () => {
       limit?: 5,
     ): Promise<SucessApiResponse<SearchSuggestionsResponse> | ErrorApiResponse> => {
         try {
-          const response = await AxiosConfig.get("product/search/suggestions", {
+          const response = await AxiosConfig.get("products/search/suggestions", {
             params: {
               q: term.trim(),
               limit
@@ -233,7 +244,28 @@ export const useProductService = () => {
             message: err.response?.data.message || "Erro ao conectar com o servidor, tente novamente mais tarde",
             technicalError: false
           }
-     }}, []);
+    }}, []);
 
-  return { createProduct, uploadProductImages, getProductsForHome, getProductsForDepartments, searchProducts, getSearchSuggestions };
+    const getProductData = useCallback( async (id: string): Promise<SucessApiResponse<ProductDataResponse> | ErrorApiResponse> => {
+      try {
+        const response = await AxiosConfig.get("products/display/product", {
+          params: {
+            id,
+          }
+        });
+
+        return response.data;
+      } catch (error: unknown) {
+        const err = error as AxiosError<ErrorApiResponse>;
+        console.error("Erro ao buscar dados do produto: ", err);
+
+        return {
+          error: true,
+          message: err.response?.data.message || "Erro ao conectar com o servidor, tente novamente mais tarde",
+          technicalError: false
+        }
+      }
+    }, []);
+
+  return { createProduct, uploadProductImages, getProductsForHome, getProductsForDepartments, searchProducts, getSearchSuggestions, getProductData };
 };

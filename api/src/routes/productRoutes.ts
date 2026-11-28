@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyPluginOptions } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { 
     createProductSchema, 
+    productDataQuerySchema,
     uploadProductImagesSchema, 
     displayProductsDepartmentsQuerySchema, 
     searchSuggestionsQuerySchema,
@@ -10,6 +11,7 @@ import {
 import { ResponseErrorSchema } from "@/types/response";
 import { SucessResponseProductSchema, SucessUploadImageResponseSchema } from "@/types/products/product";
 import createProductController from "@/controllers/products/register/createProduct";
+import displayProductDataController from "@/controllers/products/read/displayProductData";
 import displayProductsDepartmentsController from "@/controllers/products/read/displayProductsDepartments";
 import displayProductsHomeController from "@/controllers/products/read/displayProductsHome";
 import displayResultsInSearchController from "@/controllers/products/read/search/displayResultsInSearch";
@@ -47,6 +49,20 @@ const ProductRoutes = async (fastify: FastifyInstance, options: FastifyPluginOpt
                     reply,
                     fastify.supabase,
                 ),
+            );
+
+            displayApp.get(
+                "/product",
+                {
+                    schema: {
+                        querystring: productDataQuerySchema,
+                    }
+                },
+                (request, reply) => displayProductDataController(
+                    request.query,
+                    reply,
+                    fastify.supabase
+                )
             )
         },
         { prefix: "/display" }

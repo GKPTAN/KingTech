@@ -47,8 +47,9 @@ const ProductCard = ({mode, name, id, img, price, alt, prevPrice, button, cart}:
       event: 'click_compre_agora',
       product_name: 'produto',
       value: '999.99'
-    })
-  }
+    });
+    navigate(`/product/${id}/${name}`);
+  };
 
   return (
     <div className={`product-card ${mode === CardMode.PORTRAIT ? "portrait" : "landscape"}`} id={`prod-${id}`} onClick={() => navigate(`/product/${id}/${name}`)}>

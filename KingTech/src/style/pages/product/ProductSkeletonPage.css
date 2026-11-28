@@ -1,0 +1,81 @@
+.product_skeleton_page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 2rem;
+}
+.product_skeleton_page .mini_banner_skeleton {
+    width: 100%;
+    margin: 2rem 0;
+}
+.product_skeleton_page .product_card_skeleton {
+    width: 90%;
+    max-width: 1800px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: row;
+    gap: 2.5rem;
+    padding: 5rem 2rem 2.5rem;
+    margin: 2.5rem 0;
+    position: relative;
+}
+.product_skeleton_page .product_image_skeleton {
+    display: grid;
+    flex: 0 1 780px;
+    grid-template-columns: 180px 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas: "vertical main";
+    align-items: start;
+}
+.product_skeleton_page .product_image_skeleton .vertical_image_skeletons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    grid-area: vertical;
+    gap: 1rem;
+    margin-right: 1.2rem;
+    max-width: 140px;
+    min-width: 60px;
+}
+.product_skeleton_page .product_image_skeleton .vertical_image_skeletons .vertical_image {
+    height: 110px;
+    width: 110px;
+}
+.product_skeleton_page .product_image_skeleton .image_skeleton {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 0;
+}
+.product_skeleton_page .product_image_skeleton .image_skeleton .image {
+    min-width: 320px;
+    max-width: 600px;
+    width: 100%;
+    height: 600px;
+    border-radius: 14px;
+    margin-right: 0;
+    position: relative;
+    overflow: hidden;
+}
+.product_skeleton_page .quick_options_skeleton {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    position: absolute;
+    top: 2.5rem;
+    right: 2.5rem;
+    z-index: 5;
+}
+.product_skeleton_page .product_info_skeleton {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 0 1.2rem;
+    min-width: 320px;
+    max-width: 880px;
+}

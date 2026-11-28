@@ -1,13 +1,15 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { PiShareNetwork } from "react-icons/pi";
-import { RiFlashlightFill, RiShoppingBasketFill } from "react-icons/ri";
+import { RiShoppingBasketFill } from "react-icons/ri";
 // import { LiaSearchDollarSolid } from "react-icons/lia";
-import { TbTruckDelivery } from "react-icons/tb";
-import { Link } from "react-router-dom";
+// import { TbTruckDelivery } from "react-icons/tb";
+import { Link, useParams } from "react-router-dom";
 import Rating from "@mui/material/Rating";
 
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
+import { useProductService } from "@/services/productService";
 import { formatarMoeda } from "@/utils/formatCurrency";
 
 // import { CardMode } from "@/types/products";
@@ -24,35 +26,62 @@ import PaymentMethods from "@/components/layout/pages/ProductPage/Payment/Paymen
 import Reviews from "@/components/layout/pages/ProductPage/Reviews/Reviews";
 
 import { brandIcons } from "@/data/brandIcons";
-import { product } from "@/data/departmentsData";
+
+import ProductSkeletonPage from "@/pages/product/ProductSkeletonPage";
+
 import "@/style/ProductPage.css";
 import "@/style/responsive/routes/ProductPage/ProductPage.responsive.css";
-
-const questions = [
-  {
-    id: 1,
-    text: "Esse produto é compatível com placa mãe B550?",
-    answers: [
-      { id: 1, author: "Loja KingTech", date: "20/01/2025", text: "Sim, é compatível.", likesCount: 7, dislikesCount: 3},
-      { id: 2, author: "Carlos", date: "21/01/2025", text: "Uso aqui e funciona de boa.", likesCount: 43, dislikesCount: 12 }
-    ]
-  },
-  {
-    id: 2,
-    text: "Qual é a voltagem?",
-    answers: [
-      { id: 1, author: "Ana", date: "19/01/2025", text: "É bivolt automático.", likesCount: 55, dislikesCount: 6 }
-    ]
-  }
-];
 
 const ProductPage = () => {
   const [showPromoModal, setShowPromoModal] = useState(false);
   const [showImageModal, setShowImageModal] = useState(false);
   let widthWindow = useWidthWindow();
   const [image, setImage] = useState(0);
+  const { id } = useParams<{id: string, name: string}>();
+
+  const { getProductData } = useProductService();
+
+  const productQuery = useQuery({
+    queryKey: ["product-data", id],
+    enabled: Boolean(id),
+    queryFn: async () => {
+      if (!id) {
+        throw new Response("Produto não encontrado", {status: 404});
+      };
+
+      const result = await getProductData(id);
+
+      if (result.error) {
+        throw new Error(result.message)
+      };
+
+      return result.data.product
+    },
+    staleTime: Infinity,
+    refetchOnWindowFocus: false
+  });
+
+  if (!id) {
+    throw new Response("Produto não encontrado", {status: 404});
+  };
+
+  if (productQuery.isPending) {
+    return <ProductSkeletonPage />
+  }
+
+  if (productQuery.isError) {
+    throw productQuery.error;
+  }
+
+  const product = productQuery.data;
+
+  if (!product) {
+    throw new Response("Produto não encontrado", {status: 404});
+  }
 
   const stockClass = product.quantity > 0 ? "in" : "out";
+
+  const brandKey = product.brand.trim().toLowerCase();
 
   return (
     <div className="product-page">
@@ -121,15 +150,15 @@ const ProductPage = () => {
         </div>
 
         <div className="product-info">
-          <div className="brand-logo">{brandIcons[product.brand] ?? ""}</div>
+          <div className={`brand-logo ${brandIcons[brandKey]}`}>{product.brand ?? ""}</div>
           <div className="rating-box">
             <Rating
               name="product-rating"
-              value={product.rating ?? 0}
+              value={4.2}
               readOnly={true}
             />
-            <span className="rating-value">{product.rating ?? ""}</span>
-            <span className="rating-count">({product.number_rating ?? ""})</span>
+            <span className="rating-value">{4.2}</span>
+            <span className="rating-count">({200})</span>
             <a href="#reviews" className="see-all-reviews">
               Ver todas as avaliações
             </a>
@@ -145,13 +174,6 @@ const ProductPage = () => {
               ))}
             </ul>
           )}
-          <div className="delivery-type">
-            <span>
-              <RiFlashlightFill size={20} fill="#f9cb40" />
-              <TbTruckDelivery size={30} color="#fff" />
-            </span>
-            {product?.typeDelivery?.toUpperCase()}
-          </div>
           <div className="sold-by">
             Vendido e entregue por <strong>KingTech</strong>
           </div>
@@ -163,7 +185,7 @@ const ProductPage = () => {
             <span className="price-card">
               <p>
                 No cartão da loja: {(product?.price_in_card_store && formatarMoeda(product.price_in_card_store)) ?? ""}
-                <span className="discount">-{product.descount ?? ""}</span>
+                <span className="discount"> -{product.descount ? `${product.descount}%` : ""}</span>
               </p>
             </span>
             <span className="price-card-part">
@@ -173,7 +195,7 @@ const ProductPage = () => {
             <span className="price-pix">
               No Pix: {" "}
               {(product?.price_pix && formatarMoeda(product.price_pix)) ?? ""}{" "}
-              <span className="discount-pix">-{product.discount_pix ?? ""}</span>
+              <span className="discount-pix">-{product.descount_pix ? `${product.descount_pix}%` : ""}</span>
             </span>
             <a href="#payment-methods" className="see-more-payments">
               Ver mais opções de pagamento
@@ -290,7 +312,7 @@ const ProductPage = () => {
         product={product}
       />
 
-      <QuestionsAndAnswers maxQuestions={50} questions={questions} />
+      <QuestionsAndAnswers maxQuestions={50} />
 
       <PaymentMethods 
         prevPrice={product.prev_price ?? null} 

@@ -424,6 +424,10 @@
     min-width: 320px;
     max-width: 880px;
 }
+.product-page .product-card-main .product-info .brand-logo {
+    font-size: 2rem;
+    font-weight: bold;
+}
 /*Avaliação*/
 .product-page .product-card-main .product-info .rating-box {
     display: flex;

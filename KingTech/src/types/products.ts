@@ -56,7 +56,7 @@ export interface Product {
   descount?: string;
   price_in_card_store?: number;
   price_part_in_card_store?: number;
-  discount_pix: string;
+  descount_pix: string;
   price_pix: number;
   specs?: {
     [key: string]: string;
@@ -69,6 +69,7 @@ export interface Product {
     rating: number;
     comment?: string;
   }[];
+  created_at: string;
 }
 
 export interface CreateProduct {

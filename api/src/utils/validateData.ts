@@ -101,6 +101,12 @@ export const searchResultsQuerySchema = z.object({
 
 export type SearchResultsQuery = z.infer<typeof searchResultsQuerySchema>;
 
+export const productDataQuerySchema = z.object({
+  id: z.uuid()
+});
+
+export type ProductDataQuery = z.infer<typeof productDataQuerySchema>;
+
 const validDepartments = Object.keys(departmentsData) as [string, ...string[]];
 const validSubcategories = Object.values(departmentsData).flatMap(dept => dept.subcategories.map(sub => sub.slug)) as [string, ...string[]];
 
