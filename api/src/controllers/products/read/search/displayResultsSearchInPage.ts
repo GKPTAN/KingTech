@@ -7,7 +7,7 @@ import type { SearchResultsQuery } from "@/utils/validateData";
 
 type ResultSearchProductRow = Pick<
   Database["public"]["Tables"]["products"]["Row"],
-  "id" | "name" | "img" | "prev_price" | "price_in_card_store" | "subcategory"
+  "id" | "name" | "img" | "prev_price" | "price_in_card_store" | "subcategory" | "tags"
 >;
 
 interface ProductResult {
@@ -54,6 +54,27 @@ const toResultSearchProducts = (
 
 const escapeLikePattern = (value: string) => value.replace(/[\\%_]/g, "\\$&");
 
+const normalize = (value: string) => value.trim().toLocaleLowerCase("pt-BR");
+
+const matchesSelectedFilters = (
+  tags: string[] | null,
+  filters: Record<string, string[]>,
+) => {
+  const activeGroups = Object.values(filters).filter(
+    (values) => values.length > 0,
+  );
+
+  if (activeGroups.length === 0) return true;
+
+  const normalizedTags = (tags ?? []).map(normalize).filter(Boolean);
+
+  return activeGroups.every((values) =>
+    values.some((filterValue) =>
+      normalizedTags.some((tag) => normalize(filterValue).includes(tag)),
+    ),
+  );
+};
+
 const displayResultsSearchInPageController = async (
     query: SearchResultsQuery,
     reply: FastifyReply<{
@@ -61,14 +82,14 @@ const displayResultsSearchInPageController = async (
     }>,
     supabase: SupabaseClient<Database>
 ) => {
-    const {limit, page, q} = query;
+    const {limit, page, q, filters} = query;
 
     const term = q.trim();
     const escapedTerm = escapeLikePattern(term);
 
     try {
         const {data: firstProductsData, error: firstError } = await supabase.from("products")
-        .select("id, name, img, prev_price, price_in_card_store, subcategory")
+        .select("id, name, img, prev_price, price_in_card_store, subcategory, tags")
         .ilike("name", `${escapedTerm}%`)
         .order("name", { ascending: true })
 
@@ -76,7 +97,7 @@ const displayResultsSearchInPageController = async (
 
         const { data: lastProductsData, error: lastError } = await supabase
         .from("products")
-        .select("id, name, img, prev_price, price_in_card_store, subcategory")
+        .select("id, name, img, prev_price, price_in_card_store, subcategory, tags")
         .ilike("name", `%${escapedTerm}%`)
         .order("name", {ascending: true})
         
@@ -93,11 +114,15 @@ const displayResultsSearchInPageController = async (
             )
         ];
 
-        const totalCount = productsWithoutDuplicates.length;
-        const start = (page - 1) * limit;
-        const end = start + limit - 1;
+        const filteredProducts = productsWithoutDuplicates.filter((product) =>
+            matchesSelectedFilters(product.tags, filters),
+        );
 
-        const paginatedProducts = productsWithoutDuplicates.slice(start, end);
+        const totalCount = filteredProducts.length;
+        const start = (page - 1) * limit;
+        const end = start + limit;
+
+        const paginatedProducts = filteredProducts.slice(start, end);
 
         return reply.status(200).send({
             error: false,

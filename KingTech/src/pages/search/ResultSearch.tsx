@@ -10,6 +10,8 @@ import { useProductService } from "@/services/productService";
 
 import { CardMode } from "@/types/products";
 
+import type { SelectedFilters } from "@/types/products";
+
 
 import Filter from "@/components/layout/Filter";
 import PaginationNavbar from "@/components/layout/pages/PaginationNavbar";
@@ -27,6 +29,7 @@ enum ViewMode {
 const ResultSearch = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [typeView, setTypeView] = useState<ViewMode>(ViewMode.GRID);
+  const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
   
   const term = searchParams.get("q")?.trim() ?? "";
   const requestedPage = Number(searchParams.get("page") ?? "1");
@@ -36,8 +39,12 @@ const ResultSearch = () => {
   const productsPerPage = typeView === ViewMode.LIST ? 8 : 20;
   const { searchProducts } = useProductService();
 
-  const fetchSearchPage = async (page: number, limit: number) => {
-    const result = await searchProducts({ term, page, limit });
+  const fetchSearchPage = async (
+    page: number,
+    limit: number,
+    filters: SelectedFilters,
+  ) => {
+    const result = await searchProducts({ term, page, limit, filters });
 
     if (result.error) {
       throw new Error(result.message);
@@ -52,15 +59,16 @@ const ResultSearch = () => {
       term,
       currentPage,
       productsPerPage,
+      selectedFilters,
     ],
     enabled: term.length >= 2,
-    queryFn: () => fetchSearchPage(currentPage, productsPerPage),
+    queryFn: () => fetchSearchPage(currentPage, productsPerPage, selectedFilters),
   });
 
   const filterProductsQuery = useQuery({
-    queryKey: ["product-search-results", term, 1, 20],
+    queryKey: ["product-search-filter-options", term],
     enabled: term.length >= 2,
-    queryFn: () => fetchSearchPage(1, 20),
+    queryFn: () => fetchSearchPage(1, 20, {}),
   });
 
   const normalizeSubcategory = (value: string) => value
@@ -116,6 +124,24 @@ const ResultSearch = () => {
     setSearchParams({ q: term, page: String(page) });
   };
 
+  const toggleFilter = (category: string, value: string) => {
+    const normalizedValue = value.trim().toLocaleLowerCase("pt-BR");
+
+    setSelectedFilters((current) => {
+      const currentValues = current[category] ?? [];
+      const nextValues = currentValues.includes(normalizedValue)
+        ? currentValues.filter((item) => item !== normalizedValue)
+        : [...currentValues, normalizedValue].sort();
+
+      return {
+        ...current,
+        [category]: nextValues,
+      };
+    });
+
+    setSearchParams({ q: term, page: "1" });
+  };
+
   return (
     <section className="products-dep">
       <main className="products-content">
@@ -160,6 +186,10 @@ const ResultSearch = () => {
                   key={filterCategory.category + idx}
                   category={filterCategory.category}
                   filters={filterCategory.filters}
+                  selectedValues={selectedFilters[filterCategory.category] ?? []}
+                  onToggleFilter={(value) =>
+                    toggleFilter(filterCategory.category, value)
+                  }
                 />
               ))
             )}

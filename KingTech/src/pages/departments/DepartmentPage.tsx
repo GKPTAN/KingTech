@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CiBoxList, CiGrid41 } from "react-icons/ci";
 import { useParams } from "react-router-dom";
 import { BsRocketTakeoff } from "react-icons/bs";
+import { MdClose, MdFilterList } from "react-icons/md";
 import { ClipLoader } from "react-spinners";
 
 import { useWidthWindow } from "@/hooks/useWindowWidth";
@@ -12,7 +13,9 @@ import { useProductService } from "@/services/productService";
 import { CardMode } from "@/types/products";
 
 import type { Department } from "@/data/departmentsData";
+import type { SelectedFilters } from "@/types/products";
 
+import Button from "@/components/layout/Button";
 import PaginationNavbar from "@/components/layout/pages/PaginationNavbar";
 import Filter from "@/components/layout/Filter";
 import ProductCard from "@/components/layout/ProductCard";
@@ -25,17 +28,23 @@ import "@/style/responsive/pages/departments/DepartmentPage.responsive.css";
 
 enum ViewMode {
   GRID = "grid",
-  LIST = "list"
+  LIST = "list",
 }
 
+const normalize = (value: string) => value.trim().toLocaleLowerCase("pt-BR");
+
 const isDepartment = (value: string | undefined): value is Department =>
-  value !== undefined && 
+  value !== undefined &&
   Object.prototype.hasOwnProperty.call(departmentsData, value);
 
 const DepartmentPage = () => {
-  const { department: departmentParam, subcategory: subcategoryParam } = useParams();
+  const { department: departmentParam, subcategory: subcategoryParam } =
+    useParams();
   const [typeView, setTypeView] = useState<ViewMode>(ViewMode.GRID);
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
+  const [draftFilters, setDraftFilters] = useState<SelectedFilters>({});
+  const [showFiltersMobile, setShowFiltersMobile] = useState(false);
 
   let widthWindow = useWidthWindow();
 
@@ -43,9 +52,17 @@ const DepartmentPage = () => {
 
   const { getProductsForDepartments } = useProductService();
 
-  const department = isDepartment(departmentParam) ? departmentParam : undefined;
+  const department = isDepartment(departmentParam)
+    ? departmentParam
+    : undefined;
 
-  const selectedSubcategory = department ? departmentsData[department].subcategories.find((item) => item.name.toLowerCase() === subcategoryParam?.toLowerCase() || item.slug === subcategoryParam) : undefined;
+  const selectedSubcategory = department
+    ? departmentsData[department].subcategories.find(
+        (item) =>
+          item.name.toLowerCase() === subcategoryParam?.toLowerCase() ||
+          item.slug === subcategoryParam,
+      )
+    : undefined;
 
   const productsPerPage = typeView === ViewMode.LIST ? 8 : 20;
 
@@ -56,11 +73,12 @@ const DepartmentPage = () => {
       selectedSubcategory?.slug,
       currentPage,
       productsPerPage,
+      selectedFilters,
     ],
     enabled: Boolean(department && selectedSubcategory),
     queryFn: async () => {
       if (!department || !selectedSubcategory) {
-        throw new Error("Departamento ou Subcategoria inválidos.")
+        throw new Error("Departamento ou Subcategoria inválidos.");
       }
 
       const result = await getProductsForDepartments({
@@ -68,13 +86,14 @@ const DepartmentPage = () => {
         subcategory: selectedSubcategory.slug,
         page: currentPage,
         limit: productsPerPage,
+        filters: selectedFilters,
       });
 
       if (result.error) {
         throw new Error(result.message);
       }
 
-      return result.data
+      return result.data;
     },
   });
   const departmentData = departmentQuery.data;
@@ -98,6 +117,53 @@ const DepartmentPage = () => {
     return false;
   });
 
+  const updateCategoryFilter = (
+    current: SelectedFilters,
+    category: string,
+    value: string,
+  ): SelectedFilters => {
+    const normalizedValue = normalize(value);
+    const currentValues = current[category] ?? [];
+    const nextValues = currentValues.includes(normalizedValue)
+      ? currentValues.filter((item) => item !== normalizedValue)
+      : [...currentValues, normalizedValue].sort();
+
+    return {
+      ...current,
+      [category]: nextValues,
+    };
+  };
+
+  const toggleFilter = (category: string, value: string) => {
+    if (widthWindow <= 800) {
+      setDraftFilters((current) =>
+        updateCategoryFilter(current, category, value),
+      );
+      return;
+    }
+
+    setSelectedFilters((current) =>
+      updateCategoryFilter(current, category, value),
+    );
+    setCurrentPage(1);
+  };
+
+  const clearFilters = () => {
+    if (widthWindow <= 800) {
+      setDraftFilters({});
+      return;
+    }
+
+    setSelectedFilters({});
+    setCurrentPage(1);
+  };
+
+  const applyMobileFilters = () => {
+    setSelectedFilters(draftFilters);
+    setCurrentPage(1);
+    setShowFiltersMobile(false);
+  };
+
   const changeView = (view: ViewMode) => {
     setTypeView(view);
     setCurrentPage(1);
@@ -109,31 +175,21 @@ const DepartmentPage = () => {
         <p role="alert">Departamento ou subcategoria não encontrados</p>
       </section>
     );
-  };
-
-  // if (departmentQuery.isPending) {
-  //   return (
-  //     <section className="products-dep">
-  //       <main className="products-content">
-  //         <p role="status" aria-live="polite">
-  //           <ClipLoader color="#25967f" speedMultiplier={0.7} />
-  //         </p>
-  //       </main>
-  //     </section>
-  //   )
-  // }
+  }
 
   if (departmentQuery.isError) {
     return (
       <section className="products-dep">
         <main className="products-content">
           <p role="alert">
-            {departmentQuery.error instanceof Error ? departmentQuery.error.message : "Não foi possível carregar os produtos, tente novamente mais tarde."}
+            {departmentQuery.error instanceof Error
+              ? departmentQuery.error.message
+              : "Não foi possível carregar os produtos, tente novamente mais tarde."}
           </p>
         </main>
       </section>
     );
-  };
+  }
 
   return (
     <section className="products-dep">
@@ -142,9 +198,9 @@ const DepartmentPage = () => {
           <img src="/image/banner1.webp" alt="banner de promoção" />
         </div>
         {departmentQuery.isPending && (
-          <SkeletonSlider slidesNumber={slidesToShow} landscape/>
+          <SkeletonSlider slidesNumber={slidesToShow} landscape />
         )}
-        
+
         {releases.length > 0 && (
           <CarrosselOffers
             titleHidden={false}
@@ -194,16 +250,51 @@ const DepartmentPage = () => {
                 Grade
               </div>
             </div>
+            <div className="filters-mobile">
+              <Button
+                nameAction="Filtros"
+                icon={<MdFilterList size={widthWindow > 425 ? 20 : 15} />}
+                onClick={() => {
+                  setDraftFilters(selectedFilters);
+                  setShowFiltersMobile((prev) => !prev);
+                }}
+              />
+            </div>
           </div>
-          <aside className="filters">
+          <aside className={`filters ${showFiltersMobile ? "show" : "menu"}`}>
+            {showFiltersMobile && (
+              <div className="filters-header">
+                <button onClick={() => setShowFiltersMobile((prev) => !prev)}>
+                  <MdClose size={30} style={{ verticalAlign: "middle" }} />
+                </button>
+                <Button 
+                  nameAction="Filtrar" 
+                  onClick={applyMobileFilters}
+                />
+              </div>
+            )}
+            <Button 
+              nameAction="Limpar Filtros" 
+              className="clear-filters" 
+              onClick={clearFilters}
+            />
             {filtersToShow.map((filterGroup, idx) =>
               filterGroup.childrens.map((filterCategory) => (
                 <Filter
                   key={filterCategory.category + idx}
                   category={filterCategory.category}
                   filters={filterCategory.filters}
+                  selectedValues={
+                    (widthWindow <= 800 ? draftFilters : selectedFilters)[
+                      filterCategory.category
+                    ] ?? []
+                  }
+                  onToggleFilter={(value) =>
+                    toggleFilter(filterCategory.category, value)
+                  }
+                  isMobile={widthWindow <= 800}
                 />
-              ))
+              )),
             )}
           </aside>
           <div
@@ -212,32 +303,45 @@ const DepartmentPage = () => {
             }`}
           >
             {departmentQuery.isPending && (
-              <ClipLoader className="load_animation" color="#25967f" speedMultiplier={0.7} size={100} />
-            )}
-            {products.length > 0 ? ( products.map((product) => (
-              <ProductCard
-                key={product.id}
-                mode={typeView === ViewMode.GRID ? CardMode.PORTRAIT : CardMode.LIST}
-                name={product.name}
-                id={product.id}
-                img={product.img}
-                prevPrice={product.prevPrice ?? null}
-                price={product.price ?? 0}
-                alt={product.name}
-                button={false}
+              <ClipLoader
+                className="load_animation"
+                color="#25967f"
+                speedMultiplier={0.7}
+                size={100}
               />
-            ))) : departmentQuery.isPending ? null : (
-              <p style={{textAlign: "center"}}>Nenhum produto encontrado nesta subcategoria.</p>
+            )}
+            {products.length > 0 ? (
+              products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  mode={
+                    typeView === ViewMode.GRID
+                      ? CardMode.PORTRAIT
+                      : CardMode.LIST
+                  }
+                  name={product.name}
+                  id={product.id}
+                  img={product.img}
+                  prevPrice={product.prevPrice ?? null}
+                  price={product.price ?? 0}
+                  alt={product.name}
+                  button={false}
+                />
+              ))
+            ) : departmentQuery.isPending ? null : (
+              <p className="without_products">
+                Nenhum produto encontrado nesta subcategoria.
+              </p>
             )}
           </div>
-            {totalPages > 0 && (
-              <PaginationNavbar
-                pages={pages}
-                onPageChange={setCurrentPage}
-                disablePrev={currentPage === 1}
-                disableNext={currentPage === totalPages}
-              />
-            )}
+          {totalPages > 0 && (
+            <PaginationNavbar
+              pages={pages}
+              onPageChange={setCurrentPage}
+              disablePrev={currentPage === 1}
+              disableNext={currentPage === totalPages}
+            />
+          )}
         </div>
         {/* {departmentQuery.isPending && (
           <SkeletonSlider slidesNumber={slidesToShow}/>

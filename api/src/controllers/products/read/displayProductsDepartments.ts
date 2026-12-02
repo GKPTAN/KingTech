@@ -7,7 +7,7 @@ import type { DisplayProductsDepartmentsQuery } from "@/utils/validateData";
 
 type DepartmentProductRow = Pick<
   Database["public"]["Tables"]["products"]["Row"],
-  "id" | "name" | "img" | "prev_price" | "price_in_card_store"
+  "id" | "name" | "img" | "prev_price" | "price_in_card_store" | "tags"
 >;
 
 interface DepartmentProduct {
@@ -17,6 +17,7 @@ interface DepartmentProduct {
   alt: string;
   prevPrice: number | null;
   price: number;
+  tags: string[] | null;
 }
 
 interface DepartmentProductsResponse {
@@ -26,6 +27,26 @@ interface DepartmentProductsResponse {
     totalCount: number;
   };
 }
+
+const normalize = (value: string) => value.trim().toLocaleLowerCase("pt-BR");
+
+const matchesSelectedFilters = (
+  tags: string[] | null,
+  filters: Record<string, string[]>
+) => {
+  const activeGroups = Object.values(filters).filter(
+    (values) => values.length > 0,
+  );
+
+  if (activeGroups.length === 0) return true;
+
+  const normalizedTags = (tags ?? []).map(normalize).filter(Boolean);
+
+  return activeGroups.every((values) => 
+    values.some((filterValue) => normalizedTags.some((tag) => 
+      normalize(filterValue).includes(tag))),
+  )
+};
 
 const toDepartmentProduct = (
   product: DepartmentProductRow,
@@ -41,6 +62,7 @@ const toDepartmentProduct = (
     alt: product.name,
     prevPrice: product.prev_price,
     price: product.price_in_card_store,
+    tags: product.tags,
   };
 };
 
@@ -58,14 +80,12 @@ const displayProductsDepartmentsController = async (
   }>,
   supabase: SupabaseClient<Database>,
 ) => {
-  const { department, subcategory, page, limit } = query;
-  const start = (page - 1) * limit;
-  const end = start + limit - 1;
+  const { department, subcategory, page, limit, filters } = query;
 
   try {
     const { data: productReleases, error: releasesError } = await supabase
       .from("products")
-      .select("id, name, img, prev_price, price_in_card_store")
+      .select("id, name, img, prev_price, price_in_card_store, tags")
       .eq("department", department)
       .eq("subcategory", subcategory)
       .order("created_at", { ascending: true })
@@ -75,23 +95,27 @@ const displayProductsDepartmentsController = async (
 
     const {
       data: productRows,
-      count,
       error,
     } = await supabase
       .from("products")
-      .select("id, name, img, prev_price, price_in_card_store", {
-        count: "exact",
-      })
+      .select("id, name, img, prev_price, price_in_card_store, tags")
       .eq("department", department)
       .eq("subcategory", subcategory)
       .order("name", { ascending: true })
-      .range(start, end);
 
     if (error) throw error;
 
-    if (productRows === null || count === null) {
-      throw new Error("A consulta não retornou os produtos ou a contagem");
+    if (productRows === null || !productRows) {
+      throw new Error("A consulta não retornou os produtos");
     }
+
+    const filteredRows = productRows.filter((product) => 
+      matchesSelectedFilters(product.tags, filters),
+    );
+
+    const totalCount = filteredRows.length;
+    const start = (page - 1) * limit;
+    const paginatedRows = filteredRows.slice(start, start + limit);
 
     return reply.status(200).send({
       error: false,
@@ -99,8 +123,8 @@ const displayProductsDepartmentsController = async (
       message: "",
       data: {
         releases: toDepartmentProducts(productReleases),
-        products: toDepartmentProducts(productRows),
-        totalCount: count,
+        products: toDepartmentProducts(paginatedRows),
+        totalCount,
       },
     });
   } catch (error) {

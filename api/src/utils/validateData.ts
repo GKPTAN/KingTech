@@ -66,11 +66,29 @@ const departmentNames = Object.keys(departmentsData) as [
   ...(keyof typeof departmentsData)[],
 ];
 
+const selectedFiltersQuerySchema = z.preprocess(
+  (value) => {
+    if (value === undefined || value === "") return {};
+    if (typeof value !== "string") return value;
+
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  },
+  z.record(
+    z.string().min(1).max(80),
+    z.array(z.string().trim().min(1).max(100)).max(30),
+  ).default({})
+);
+
 export const displayProductsDepartmentsQuerySchema = z.object({
   department: z.enum(departmentNames),
   subcategory: z.string().min(1, "A subcategoria é obrigatória"),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(20).default(20),
+  filters: selectedFiltersQuerySchema
 })
 .superRefine(({ department, subcategory }, ctx) => {
   const belongsToDepartment = departmentsData[department].subcategories.some((item) => item.slug === subcategory,);
@@ -96,7 +114,8 @@ export type SearchSuggestionsQuery = z.infer<typeof searchSuggestionsQuerySchema
 export const searchResultsQuerySchema = z.object({
   q: z.string().trim().min(2).max(100),
   page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(20).default(20)
+  limit: z.coerce.number().int().min(1).max(20).default(20),
+  filters: selectedFiltersQuerySchema,
 });
 
 export type SearchResultsQuery = z.infer<typeof searchResultsQuerySchema>;

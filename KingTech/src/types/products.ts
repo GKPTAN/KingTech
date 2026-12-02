@@ -122,6 +122,8 @@ export interface CategoryFilters {
   }[];
 }
 
+export type SelectedFilters = Record<string, string[]>;
+
 // Product Card
 
 export enum CardMode {

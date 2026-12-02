@@ -9,6 +9,7 @@ import type { AxiosError } from "axios";
 import type { CreateProduct } from "@/types/products";
 import type { Department, Subcategory } from "@/data/departmentsData";
 import type { Product } from "@/types/products";
+import type { SelectedFilters } from "@/types/products";
 import type { UploadedFile } from "@/components/layout/form/ImageUploader";
 import type { UploadImageResponse } from "@/types/products";
 
@@ -19,6 +20,7 @@ export interface CarouselProduct {
   alt: string;
   prevPrice: number | null;
   price: number;
+  tags: string[] | null;
 }
 
 type ProductOfPage = Omit<Product, 'section' | 'created_at' | "review_comments" | "rating" | "number_rating" | "composition_rating">;
@@ -73,6 +75,7 @@ interface SearchProductsParams {
   term: string;
   page?: number;
   limit?: number;
+  filters: SelectedFilters;
 }
 
 interface DepartmentsInfo {
@@ -80,6 +83,7 @@ interface DepartmentsInfo {
   subcategory: Subcategory;
   page: number;
   limit: number;
+  filters: SelectedFilters;
 }
 
 export const useProductService = () => {
@@ -169,7 +173,8 @@ export const useProductService = () => {
     department,
     subcategory,
     page,
-    limit
+    limit,
+    filters
   }: DepartmentsInfo): Promise<SucessApiResponse<DepartmentProductsResponse> | ErrorApiResponse> => {
     try {
       const response = await AxiosConfig.get(`products/display/department`, {
@@ -178,6 +183,7 @@ export const useProductService = () => {
           subcategory,
           page,
           limit,
+          filters: JSON.stringify(filters),
         },
       });
 
@@ -199,6 +205,7 @@ export const useProductService = () => {
       term,
       page = 1,
       limit = 20,
+      filters,
     }: SearchProductsParams): Promise<SucessApiResponse<SearchProductsResponse> | ErrorApiResponse> => {
       try {
         const response = await AxiosConfig.get("products/search/results", {
@@ -206,6 +213,7 @@ export const useProductService = () => {
             q: term.trim(),
             page,
             limit,
+            filters: JSON.stringify(filters),
           },
         });
 
