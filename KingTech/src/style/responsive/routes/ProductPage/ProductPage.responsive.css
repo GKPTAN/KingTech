@@ -145,57 +145,8 @@
     min-height: 30px;
     flex-shrink: 1;
   }
-  .product-page .product-details h2 {
-    font-size: 1.2rem;
-  }
-  .product-page .product-details .realismo .realismo-perfomance .statistic {
-    display: flex;
-    flex-direction: column;
-  }
-  .product-page .product-details .realismo .realismo-perfomance .statistic > div {
-    align-self: flex-start;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-  .product-page
-    .product-details
-    .realismo
-    .realismo-perfomance
-    .statistic
-    .formula1 {
-    width: 60%;
-  }
-  .product-page
-    .product-details
-    .realismo
-    .realismo-perfomance
-    .statistic
-    .indiana {
-    width: 50%;
-  }
-  .product-page
-    .product-details
-    .realismo
-    .realismo-perfomance
-    .statistic
-    .shadow {
-    width: 70%;
-  }
-  .product-page
-    .product-details
-    .realismo
-    .realismo-perfomance
-    .statistic
-    .far {
-    width: 80%;
-  }
-  .product-page
-    .product-details
-    .realismo
-    .realismo-perfomance
-    .statistic
-    .forza {
-    width: 90%;
+  .product-page .product-sheet-content {
+    max-height: 280px;
   }
 }
 @media (max-width: 425px) {
@@ -245,18 +196,5 @@
   .product-page .product-card-main .product-info .add-to-cart {
     font-size: 1rem;
     padding: 0.9rem 1rem;
-  }
-  .product-page .product-details h2 {
-    font-size: 1rem;
-  }
-  .product-page .product-details div {
-    font-size: 13px;
-  }
-  .product-page .product-details .introduction {
-    padding: 1rem 0 1rem 1rem;
-  }
-  .product-page .product-details .realismo p {
-    padding: 0 5px;
-    text-align: center;
   }
 }

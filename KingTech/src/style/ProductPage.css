@@ -681,158 +681,6 @@
     max-width: 1200px;
     margin: 2.5rem auto 2.5rem;
 }
-/* Detalhes do produto */
-.product-page .product-details {
-    width: 100%;
-    color: #fff;
-    background-color: #000;
-    margin-bottom: 2rem;
-    padding: 0 1rem;
-}
-.product-page .product-details h2 {
-    color: #fff;
-    margin-bottom: 2rem;
-    text-align: center;
-}
-.product-page .product-details .introduction {
-    background: url(/image/introduction.jpg);
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: left;
-    height: 590px;
-    display: flex;
-    flex-direction: row;
-    gap: 1rem;
-    width: 100%;
-    max-width: 1600px;
-    padding: 90px 0px 90px 90px;
-    margin: auto;
-    justify-content: flex-end;
-}
-.product-page .product-details .introduction div {
-    width: 100%;
-    max-width: 500px;
-}
-.product-page .product-details .introduction div img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-.product-page .product-details .architecture {
-    background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 40%), url(/image/arquitetura.jpg);
-    background-repeat: no-repeat;
-    background-size: contain;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 1300px;
-    margin: auto;
-    margin-bottom: 2rem;
-}
-.product-page .product-details .architecture p {
-    text-align: center;
-}
-.product-page .product-details .ultrafast {
-    background: 
-        linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 40%),
-        linear-gradient(to left, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 40%),
-        url(/image/ultrafast.jpg)
-    ;
-    background-size: contain;
-    background-repeat: no-repeat;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 1600px;
-    margin: auto;
-}
-.product-page .product-details .ultrafast div {
-    width: 100%;
-    max-width: 1200px;
-    margin-bottom: 1rem;
-}
-.product-page .product-details .ultrafast div p {
-    text-align: center;
-}
-.product-page .product-details .ultrafast div img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-.product-page .product-details .realismo {
-    background: url(/image/red-center-glow.avif);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: bottom center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 1000px;
-    margin: auto;
-}
-.product-page .product-details .realismo div {
-    margin-bottom: 2rem;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic {
-    margin-top: 2rem;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic h3 {
-    font-weight: 500;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic div {
-    background-color: red;
-    padding: 0.5rem 0.5rem 0.5rem 0;
-    font-size: 20px;
-    font-weight: bold;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic div p {
-    text-align: right;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic .formula1 {
-    width: 260px;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic .indiana {
-    width: 256px;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic .shadow {
-    width: 352px;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic .far {
-    width: 444px;
-}
-.product-page .product-details .realismo .realismo-perfomance .statistic .forza {
-    width: 456px;
-}
-.product-page .product-details .streaming {
-    max-width: 1000px;
-    margin: auto;
-    margin-bottom: 2rem;
-}
-.product-page .product-details .streaming p {
-    text-align: center;
-}
-.product-page .product-details .video-streaming {
-    max-width: 1400px;
-    margin: auto;
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-.product-page .product-details .video-streaming div {
-    flex: 1 1 0;
-}
-.product-page .product-details .video-streaming .video-img {
-    max-width: 940px;
-    flex: 2 1 0;
-}
-.product-page .product-details .video-streaming .video-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
 /* Ficha do produto */
 .product-page .product-sheet {
     background-color: #fff;
@@ -842,6 +690,43 @@
     width: 90%;
     max-width: 1300px;
     margin-bottom: 2rem;
+}
+.product-page .product-sheet-content {
+    position: relative;
+    max-height: 360px;
+    overflow: hidden;
+}
+.product-page .product-sheet-content:not(.expanded)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 80px;
+    background: linear-gradient(transparent, #fff);
+    pointer-events: none;
+}
+.product-page .product-sheet-content.expanded {
+    max-height: none;
+}
+.product-page .product-sheet-content.expanded::after {
+    display: none;
+}
+.product-page .product-sheet-toggle {
+    display: block;
+    margin: 1rem auto 0;
+    background: none;
+    color: #047973;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.product-page .product-sheet-toggle:hover {
+    text-decoration: underline;
 }
 .product-page .product-sheet h2 {
     font-size: 1.5rem;

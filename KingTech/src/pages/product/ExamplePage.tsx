@@ -25,6 +25,7 @@ import Reviews from "@/components/layout/pages/ProductPage/Reviews/Reviews";
 
 import { brandIcons } from "@/data/brandIcons";
 import { product } from "@/data/departmentsData";
+import "@/style/pages/product/ExamplePage.css";
 import "@/style/ProductPage.css";
 import "@/style/responsive/routes/ProductPage/ProductPage.responsive.css";
 
@@ -51,6 +52,9 @@ const ProductPage = () => {
   const [showImageModal, setShowImageModal] = useState(false);
   let widthWindow = useWidthWindow();
   const [image, setImage] = useState(0);
+  const [isSheetExpanded, setIsSheetExpanded] = useState(false);
+
+  const specEntries = Object.entries(product.specs ?? {});
 
   const stockClass = product.quantity > 0 ? "in" : "out";
 
@@ -335,63 +339,41 @@ const ProductPage = () => {
         </section>
       )}
 
-      {/* <CarrosselOffers
-        titleHidden={false}
-        className="related"
-        ariaLabel="Produtos relacionados"
-        title="Produtos Relacionados"
-        icon=""
-        dots={false}
-        infinite={false}
-        speed={500}
-        slidesToShow={widthWindow > 768 ? 4 : widthWindow <= 768 && widthWindow > 600 ? 3 : 2}
-        slidesToScroll={widthWindow > 768 ? 4 : widthWindow <= 768 && widthWindow > 600 ? 3 : 2}
-        autoplay={false}
-        autoplaySpeed={2500}
-        pauseOnHover={false}
-        cardPreviewMode={CardMode.PORTRAIT}
-        button={false}
-        cart={false}
-      /> */}
-
       <section className="product-sheet">
         <h2>Ficha Técnica</h2>
-        <table>
-          {product?.specs && (
-            <tbody>
-              {Object.entries(product.specs).map(([key, value]) => (
-                <tr key={key}>
-                  <th>{key}</th>
-                  <td>{value}</td>
-                </tr>
-              ))}
-            </tbody>
-          )}
-        </table>
+        <div
+          id="product-specs"
+          className={`product-sheet-content ${isSheetExpanded ? "expanded" : ""}`}
+        >
+          <table>
+            {product?.specs && (
+              <tbody>
+                {specEntries.map(([key, value]) => (
+                  <tr key={key}>
+                    <th>{key}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
+        </div>
+
+        {specEntries.length > 0 && (
+          <Button 
+            type="button"
+            className="product-sheet-toggle"
+            nameAction={isSheetExpanded ? "Mostrar menos" : "Ver Ficha Completa"}
+            aria-expanded={isSheetExpanded}
+            aria-controls="product-specs"
+            onClick={() => setIsSheetExpanded(!isSheetExpanded)}
+          />
+        )}
       </section>
 
       <section className="banner">
         <img src="/image/banner2.jpg" alt="Banner promocional" />
       </section>
-
-      {/* <CarrosselOffers
-        titleHidden={false}
-        className="most-wanted"
-        ariaLabel="Produtos mais procurados"
-        title="Mais procurados"
-        icon={<LiaSearchDollarSolid />}
-        dots={false}
-        infinite={true}
-        speed={500}
-        slidesToShow={widthWindow > 768 ? 4 : widthWindow <= 768 && widthWindow > 600 ? 3 : 2}
-        slidesToScroll={widthWindow > 768 ? 4 : widthWindow <= 768 && widthWindow > 600 ? 3 : 2}
-        autoplay={false}
-        autoplaySpeed={2500}
-        pauseOnHover={false}
-        cardPreviewMode={CardMode.PORTRAIT}
-        button={true}
-        cart={false}
-      /> */}
 
       <Reviews
         product={product}

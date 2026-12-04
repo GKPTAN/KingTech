@@ -37,7 +37,8 @@ const ProductPage = () => {
   const [showImageModal, setShowImageModal] = useState(false);
   let widthWindow = useWidthWindow();
   const [image, setImage] = useState(0);
-  const { id } = useParams<{id: string, name: string}>();
+  const [isSheetExpanded, setIsSheetExpanded] = useState(false);
+  const { id } = useParams<{ id: string; name: string }>();
 
   const { getProductData } = useProductService();
 
@@ -46,27 +47,27 @@ const ProductPage = () => {
     enabled: Boolean(id),
     queryFn: async () => {
       if (!id) {
-        throw new Response("Produto não encontrado", {status: 404});
-      };
+        throw new Response("Produto não encontrado", { status: 404 });
+      }
 
       const result = await getProductData(id);
 
       if (result.error) {
-        throw new Error(result.message)
-      };
+        throw new Error(result.message);
+      }
 
-      return result.data.product
+      return result.data.product;
     },
     staleTime: Infinity,
-    refetchOnWindowFocus: false
+    refetchOnWindowFocus: false,
   });
 
   if (!id) {
-    throw new Response("Produto não encontrado", {status: 404});
-  };
+    throw new Response("Produto não encontrado", { status: 404 });
+  }
 
   if (productQuery.isPending) {
-    return <ProductSkeletonPage />
+    return <ProductSkeletonPage />;
   }
 
   if (productQuery.isError) {
@@ -76,8 +77,10 @@ const ProductPage = () => {
   const product = productQuery.data;
 
   if (!product) {
-    throw new Response("Produto não encontrado", {status: 404});
+    throw new Response("Produto não encontrado", { status: 404 });
   }
+
+  const specEntries = Object.entries(product.specs ?? {});
 
   const stockClass = product.quantity > 0 ? "in" : "out";
 
@@ -85,9 +88,9 @@ const ProductPage = () => {
 
   return (
     <div className="product-page">
-      <section className='mini-banner'>
+      <section className="mini-banner">
         <img src="/image/banner1.webp" alt="banner promocional" />
-        <Button 
+        <Button
           type="button"
           nameAction="Ver condições"
           className="btn-promo"
@@ -113,15 +116,18 @@ const ProductPage = () => {
 
         <div className="image-product">
           <div className="vertical-images">
-            {product?.img && product.img.slice(0, 4).map((src, idx) => (
-              <img
-                key={idx}
-                className={image === idx ? "active" : ""}
-                src={src}
-                alt={`Produto imagem ${idx + 1}`}
-                onClick={() => setImage(idx)}
-              />
-            ))}
+            {product?.img &&
+              product.img
+                .slice(0, 4)
+                .map((src, idx) => (
+                  <img
+                    key={idx}
+                    className={image === idx ? "active" : ""}
+                    src={src}
+                    alt={`Produto imagem ${idx + 1}`}
+                    onClick={() => setImage(idx)}
+                  />
+                ))}
             <div
               className="more-images"
               onClick={() => setShowImageModal(true)}
@@ -150,13 +156,11 @@ const ProductPage = () => {
         </div>
 
         <div className="product-info">
-          <div className={`brand-logo ${brandIcons[brandKey]}`}>{product.brand ?? ""}</div>
+          <div className={`brand-logo ${brandIcons[brandKey]}`}>
+            {product.brand ?? ""}
+          </div>
           <div className="rating-box">
-            <Rating
-              name="product-rating"
-              value={4.2}
-              readOnly={true}
-            />
+            <Rating name="product-rating" value={4.2} readOnly={true} />
             <span className="rating-value">{4.2}</span>
             <span className="rating-count">({200})</span>
             <a href="#reviews" className="see-all-reviews">
@@ -165,37 +169,49 @@ const ProductPage = () => {
           </div>
           <h1 className="product-name">{product.name ?? ""}</h1>
           <span className="product-code">Cód: {product.code ?? ""}</span>
-          {product?.main_informations && product.main_informations.length > 0 && (
-            <ul className="main-infos">
-              {product.main_informations.map((info) => (
-                <li key={info.id}>
-                  <strong>{info.title}:</strong> {info.information}
-                </li>
-              ))}
-            </ul>
-          )}
+          {product?.main_informations &&
+            product.main_informations.length > 0 && (
+              <ul className="main-infos">
+                {product.main_informations.map((info) => (
+                  <li key={info.id}>
+                    <strong>{info.title}:</strong> {info.information}
+                  </li>
+                ))}
+              </ul>
+            )}
           <div className="sold-by">
             Vendido e entregue por <strong>KingTech</strong>
           </div>
           <div className="warranty">12 meses de garantia</div>
           <div className="prices">
             <span className="prev-price">
-              De: {(product?.prev_price && formatarMoeda(product.prev_price)) ?? ""}
+              De:{" "}
+              {(product?.prev_price && formatarMoeda(product.prev_price)) ?? ""}
             </span>
             <span className="price-card">
               <p>
-                No cartão da loja: {(product?.price_in_card_store && formatarMoeda(product.price_in_card_store)) ?? ""}
-                <span className="discount"> -{product.descount ? `${product.descount}%` : ""}</span>
+                No cartão da loja:{" "}
+                {(product?.price_in_card_store &&
+                  formatarMoeda(product.price_in_card_store)) ??
+                  ""}
+                <span className="discount">
+                  {" "}
+                  -{product.descount ? `${product.descount}%` : ""}
+                </span>
               </p>
             </span>
             <span className="price-card-part">
-              ou 10x de {" "}
-              {(product?.price_part_in_card_store && formatarMoeda(product.price_part_in_card_store / 10)) ?? ""}
+              ou 10x de{" "}
+              {(product?.price_part_in_card_store &&
+                formatarMoeda(product.price_part_in_card_store / 10)) ??
+                ""}
             </span>
             <span className="price-pix">
-              No Pix: {" "}
+              No Pix:{" "}
               {(product?.price_pix && formatarMoeda(product.price_pix)) ?? ""}{" "}
-              <span className="discount-pix">-{product.descount_pix ? `${product.descount_pix}%` : ""}</span>
+              <span className="discount-pix">
+                -{product.descount_pix ? `${product.descount_pix}%` : ""}
+              </span>
             </span>
             <a href="#payment-methods" className="see-more-payments">
               Ver mais opções de pagamento
@@ -271,18 +287,36 @@ const ProductPage = () => {
 
       <section className="product-sheet">
         <h2>Ficha Técnica</h2>
-        <table>
-          {product?.specs && (
-            <tbody>
-              {Object.entries(product.specs).map(([key, value]) => (
-                <tr key={key}>
-                  <th>{key}</th>
-                  <td>{value}</td>
-                </tr>
-              ))}
-            </tbody>
-          )}
-        </table>
+        <div
+          id="product-specs"
+          className={`product-sheet-content ${isSheetExpanded ? "expanded" : ""}`}
+        >
+          <table>
+            {product?.specs && (
+              <tbody>
+                {specEntries.map(([key, value]) => (
+                  <tr key={key}>
+                    <th>{key}</th>
+                    <td>{value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
+        </div>
+
+        {specEntries.length > 0 && (
+          <Button
+            type="button"
+            className="product-sheet-toggle"
+            nameAction={
+              isSheetExpanded ? "Mostrar menos" : "Ver Ficha Completa"
+            }
+            aria-expanded={isSheetExpanded}
+            aria-controls="product-specs"
+            onClick={() => setIsSheetExpanded(!isSheetExpanded)}
+          />
+        )}
       </section>
 
       <section className="banner">
@@ -308,16 +342,14 @@ const ProductPage = () => {
         cart={false}
       /> */}
 
-      <Reviews
-        product={product}
-      />
+      <Reviews product={product} />
 
       <QuestionsAndAnswers maxQuestions={50} />
 
-      <PaymentMethods 
-        prevPrice={product.prev_price ?? null} 
-        pricePix={product.price_pix ?? null} 
-        priceInCardStore={product.price_in_card_store ?? null} 
+      <PaymentMethods
+        prevPrice={product.prev_price ?? null}
+        pricePix={product.price_pix ?? null}
+        priceInCardStore={product.price_in_card_store ?? null}
         pricePartInCardStore={product.price_part_in_card_store ?? 0}
       />
     </div>
