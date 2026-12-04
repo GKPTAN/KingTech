@@ -10,11 +10,16 @@ import fastify, {type FastifyError} from "fastify";
 import fs from "fs";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
 
-const cert = fs.readFileSync(path.join(__dirname, "/certificates/cert.pem"));
-const key = fs.readFileSync(path.join(__dirname, "/certificates/key.pem"));
+// const cert = fs.readFileSync(path.join(__dirname, "/certificates/cert.pem"));
+// const key = fs.readFileSync(path.join(__dirname, "/certificates/key.pem"));
+
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL, 
+].filter((origin): origin is string => Boolean(origin));
 
 const secret = process.env.SECRET_COOKIE;
 
@@ -33,10 +38,10 @@ const app = fastify({
             }
         }
     },
-    https: {
-        key,
-        cert,
-    },
+    // https: {
+    //     key,
+    //     cert,
+    // },
 });
 
 app.setValidatorCompiler(validatorCompiler);
@@ -49,7 +54,7 @@ app.register(fastifyMultipart, {
     }
 })
 app.register(fastifyCors, {
-    origin: ["http://localhost:5173"],
+    origin: allowedOrigins,
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
     methods: ['GET', 'POST', 'DELETE', 'PUT', 'OPTIONS'],
@@ -76,9 +81,7 @@ app.setErrorHandler((error: FastifyError, request, reply) => {
     return reply.status(500).send({ message: "Erro interno no servidor", error: true, technicalError: false});
 });
 
-try {
-    await app.listen({port: 3000});
-    console.log(`Servidor HTTPS rodando em https://localhost:3000`);
-} catch (error) {
-    console.error("erro ao iniciar o servidor: ", error);
-};
+await app.listen({
+    port: Number(process.env.PORT) || 3000,
+    host: "0.0.0.0",
+});
