@@ -81,6 +81,8 @@ app.setErrorHandler((error: FastifyError, request, reply) => {
     return reply.status(500).send({ message: "Erro interno no servidor", error: true, technicalError: false});
 });
 
+app.get("/health", async () => ({ ok: true }));
+
 if (!process.env.VERCEL) {
     await app.listen({
         port: Number(process.env.PORT) || 3000,

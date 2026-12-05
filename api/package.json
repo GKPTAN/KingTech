@@ -6,6 +6,9 @@
   "bugs": {
     "url": "https://github.com/GKPTAN/KingTech/issues"
   },
+  "engines": {
+    "node": "22.x"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/GKPTAN/KingTech.git"
