@@ -21,8 +21,8 @@ interface CustomAxiosRequestConfig extends InternalAxiosRequestConfig {
 export type TypeStatus = "sucess" | "error";
 
 const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_ANON_KEY,
+  import.meta.env.SUPABASE_URL,
+  import.meta.env.SUPABASE_ANON_KEY,
 );
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
