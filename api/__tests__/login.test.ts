@@ -37,7 +37,7 @@ describe("Login controller", () => {
             password: null,
         };
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.status).toHaveBeenCalledWith(400);
         expect(mockReply.send).toHaveBeenCalledWith({
             message: "E-mail e senha são obrigatórios.",
@@ -57,7 +57,7 @@ describe("Login controller", () => {
             error: { message: "Authentication error" },
         });
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.status).toHaveBeenCalledWith(500);
         expect(mockReply.send).toHaveBeenCalledWith({
             message: "Erro ao autenticar usuário.",
@@ -95,7 +95,7 @@ describe("Login controller", () => {
 
         mockRequest.server.supabase.from.mockReturnValue(mockQuery);
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.status).toHaveBeenCalledWith(500);
         expect(mockReply.send).toHaveBeenCalledWith({
             message: "Erro na autenticação, tente novamente mais tarde.",
@@ -140,7 +140,7 @@ describe("Login controller", () => {
 
         mockRequest.server.supabase.from.mockReturnValue(mockQuery);
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.setCookie).toHaveBeenCalledWith("token", "acess-token", {
             httpOnly: true,
             secure: true,
@@ -187,7 +187,7 @@ describe("Login controller", () => {
 
         const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(consoleSpy).toHaveBeenCalledWith("Erro no controlador de login: ", expect.objectContaining({ message: "Token de acesso não encontrado na sessão." }));
     });
 
@@ -227,7 +227,7 @@ describe("Login controller", () => {
 
         mockRequest.server.supabase.from.mockReturnValue(mockQuery);
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.setCookie).toHaveBeenCalledWith("refresh_token", "refresh-token", {
             path: "/",
             httpOnly: true,
@@ -281,7 +281,7 @@ describe("Login controller", () => {
 
         mockRequest.server.supabase.from.mockReturnValue(mockQuery);
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(consoleSpy).toHaveBeenCalledWith("Erro no controlador de login: ", expect.objectContaining({ message: "a propriedade e-mail está indefinida no objeto session" }));
     });
 
@@ -327,7 +327,7 @@ describe("Login controller", () => {
 
         mockRequest.server.supabase.from.mockReturnValue(mockQuery);
 
-        await loginController(mockRequest, mockReply, mockRequest.server.supabase);
+        await loginController(mockRequest, mockReply);
         expect(mockReply.status).toHaveBeenCalledWith(200);
         expect(mockReply.send).toHaveBeenCalledWith({
             message: "Login realizado com sucesso.",

@@ -19,7 +19,7 @@
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
     "dev": "tsx watch --env-file=.env src/app.ts",
-    "build": "tsc"
+    "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",
