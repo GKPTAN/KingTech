@@ -1,4 +1,4 @@
-import type { locationUser } from "@/types/auth/location.js";
+import type { locationUser } from "../types/auth/location.js";
 import axiosConfig from "../config/axiosConfig.js";
 
 const getLocationUser = async (ip: string): Promise<locationUser> => {

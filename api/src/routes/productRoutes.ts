@@ -7,16 +7,16 @@ import {
     displayProductsDepartmentsQuerySchema, 
     searchSuggestionsQuerySchema,
     searchResultsQuerySchema
-} from "@/utils/validateData.js";
-import { ResponseErrorSchema } from "@/types/response.js";
-import { SucessResponseProductSchema, SucessUploadImageResponseSchema } from "@/types/products/product.js";
-import createProductController from "@/controllers/products/register/createProduct.js";
-import displayProductDataController from "@/controllers/products/read/displayProductData.js";
-import displayProductsDepartmentsController from "@/controllers/products/read/displayProductsDepartments.js";
-import displayProductsHomeController from "@/controllers/products/read/displayProductsHome.js";
-import displayResultsInSearchController from "@/controllers/products/read/search/displayResultsInSearch.js";
-import displayResultsSearchInPageController from "@/controllers/products/read/search/displayResultsSearchInPage.js";
-import uploadImagesProductController from "@/controllers/products/register/uploadImagesProduct.js";
+} from "../utils/validateData.js";
+import { ResponseErrorSchema } from "../types/response.js";
+import { SucessResponseProductSchema, SucessUploadImageResponseSchema } from "../types/products/product.js";
+import createProductController from "../controllers/products/register/createProduct.js";
+import displayProductDataController from "../controllers/products/read/displayProductData.js";
+import displayProductsDepartmentsController from "../controllers/products/read/displayProductsDepartments.js";
+import displayProductsHomeController from "../controllers/products/read/displayProductsHome.js";
+import displayResultsInSearchController from "../controllers/products/read/search/displayResultsInSearch.js";
+import displayResultsSearchInPageController from "../controllers/products/read/search/displayResultsSearchInPage.js";
+import uploadImagesProductController from "../controllers/products/register/uploadImagesProduct.js";
 
 const ProductRoutes = async (fastify: FastifyInstance, options: FastifyPluginOptions) => {
     const app = fastify.withTypeProvider<ZodTypeProvider>();

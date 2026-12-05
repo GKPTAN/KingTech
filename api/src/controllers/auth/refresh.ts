@@ -1,7 +1,7 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { Database } from "@/types/database.types.js";
+import type { Database } from "../../types/database.types.js";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { EnvSupabase } from "@/types/auth/authClientVerify.js";
+import { EnvSupabase } from "../../types/auth/authClientVerify.js";
 
 const refreshController = async (
     request: FastifyRequest, 

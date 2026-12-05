@@ -1,11 +1,11 @@
 import { hash, compare } from "bcrypt";
 import type { FastifyRequest, FastifyReply } from "fastify";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/types/database.types.js";
-import type { LoginInput } from "@/utils/validateData.js";
-import type { SucessResponse, ErrorResponse, LoginData } from "@/types/response.js";
-import { ROLES } from "@/utils/roles.js";
-import { EnvSupabase } from "@/types/auth/authClientVerify.js";
+import type { Database } from "../../types/database.types.js";
+import type { LoginInput } from "../../utils/validateData.js";
+import type { SucessResponse, ErrorResponse, LoginData } from "../../types/response.js";
+import { ROLES } from "../../utils/roles.js";
+import { EnvSupabase } from "../../types/auth/authClientVerify.js";
 
 const loginController = async (
     request: FastifyRequest<{Body: LoginInput}>, 

@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from 'fastify';
-import { type VALID_ROLES, ROLES } from '@/utils/roles.js';
+import { type VALID_ROLES, ROLES } from '../utils/roles.js';
 
 export const verifySupabaseToken = async (
     request: FastifyRequest, 

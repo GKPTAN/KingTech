@@ -1,8 +1,8 @@
 import type { FastifyReply } from "fastify";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { ProductDataQuery } from "@/utils/validateData.js";
-import type { SucessResponse, ErrorResponse } from "@/types/response.js";
-import type { Database } from "@/types/database.types.js";
+import type { ProductDataQuery } from "../../../utils/validateData.js";
+import type { SucessResponse, ErrorResponse } from "../../../types/response.js";
+import type { Database } from "../../../types/database.types.js";
 
 type Product = Omit<
     Database["public"]["Tables"]["products"]["Row"],

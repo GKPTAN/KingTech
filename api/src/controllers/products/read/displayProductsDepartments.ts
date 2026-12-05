@@ -1,9 +1,9 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import type { Database } from "@/types/database.types.js";
-import type { ErrorResponse, SucessResponse } from "@/types/response.js";
-import type { DisplayProductsDepartmentsQuery } from "@/utils/validateData.js";
+import type { Database } from "../../../types/database.types.js";
+import type { ErrorResponse, SucessResponse } from "../../../types/response.js";
+import type { DisplayProductsDepartmentsQuery } from "../../../utils/validateData.js";
 
 type DepartmentProductRow = Pick<
   Database["public"]["Tables"]["products"]["Row"],
