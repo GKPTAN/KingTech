@@ -5,7 +5,7 @@ import {
   ResponseSucessLoginSchema, 
   ResponseSucessRegisterSchema,
   ResponseSucessVerifySchema
-} from "@/types/response";
+} from "@/types/response.js";
 import { UserDataRegisterSchema, UserDataLoginSchema, UserVerifySchema } from "@/utils/validateData.js";
 import registerController from "../controllers/auth/register.js";
 import verifyController from "../controllers/auth/verify.js";

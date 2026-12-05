@@ -1,8 +1,8 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { SucessResponse, ErrorResponse } from "@/types/response";
-import type { CreateProductInput } from "@/utils/validateData";
+import type { SucessResponse, ErrorResponse } from "@/types/response.js";
+import type { CreateProductInput } from "@/utils/validateData.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/types/database.types"; 
+import type { Database } from "@/types/database.types.js"; 
 
 const createProductController = async (
     req: FastifyRequest<{Body: CreateProductInput}>, 

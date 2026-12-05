@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { ROLES } from "@/utils/roles";
-import { ProfileDataSchema } from "./auth/profile";
-import type { UserVerifySchema } from "@/utils/validateData";
+import { ROLES } from "@/utils/roles.js";
+import { ProfileDataSchema } from "./auth/profile.js";
+import type { UserVerifySchema } from "@/utils/validateData.js";
 
 export const ResponseErrorSchema = z.object({
     message: z.string(),

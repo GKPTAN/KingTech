@@ -1,5 +1,5 @@
-import { EnvSupabase, type AuthClientReturn } from "@/types/auth/authClientVerify";
-import type { Database } from "@/types/database.types";
+import { EnvSupabase, type AuthClientReturn } from "@/types/auth/authClientVerify.js";
+import type { Database } from "@/types/database.types.js";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 class AuthClient {

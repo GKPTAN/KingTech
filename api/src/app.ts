@@ -1,10 +1,10 @@
 import path from "path";
-import supabase from "./plugins/supabaseClient";
+import supabase from "./plugins/supabaseClient.js";
 import fastifyCors from "@fastify/cors";
 import fastifyCookie from "@fastify/cookie";
 import fastifyMultipart from "@fastify/multipart";
-import AuthRoutes from "./routes/authRoutes";
-import ProductRoutes from "./routes/productRoutes";
+import AuthRoutes from "./routes/authRoutes.js";
+import ProductRoutes from "./routes/productRoutes.js";
 import { fileURLToPath } from "url";
 import fastify, {type FastifyError} from "fastify";
 import fs from "fs";

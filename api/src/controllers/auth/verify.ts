@@ -1,8 +1,8 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { VerifyInput } from "@/utils/validateData";
-import type { SucessResponse, ErrorResponse, VerifyData } from "@/types/response";
-import AuthClient from "./AuthClient";
+import type { VerifyInput } from "@/utils/validateData.js";
+import type { SucessResponse, ErrorResponse, VerifyData } from "@/types/response.js";
+import AuthClient from "./AuthClient.js";
 
 const verifyController = async (
   request: FastifyRequest<{ Body: VerifyInput }>,

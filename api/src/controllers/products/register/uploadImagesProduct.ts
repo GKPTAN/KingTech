@@ -1,10 +1,10 @@
 import sharp from "sharp";
 import crypto from "crypto";
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { SucessResponse, ErrorResponse } from "@/types/response";
-import type { uploadProductImagesInput } from "@/utils/validateData";
+import type { SucessResponse, ErrorResponse } from "@/types/response.js";
+import type { uploadProductImagesInput } from "@/utils/validateData.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/types/database.types";
+import type { Database } from "@/types/database.types.js";
 
 const uploadImagesProductController = async (
     req: FastifyRequest<{Body: uploadProductImagesInput}>,

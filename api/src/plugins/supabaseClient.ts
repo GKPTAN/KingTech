@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { EnvSupabase } from '@/types/auth/authClientVerify';
+import { EnvSupabase } from '@/types/auth/authClientVerify.js';
 
 const supabaseUrl = EnvSupabase.SUPABASE_URL;
 const key = EnvSupabase.SUPABASE_SERVICE_ROLE_KEY;

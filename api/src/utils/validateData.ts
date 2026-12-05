@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { departmentsData } from '@/data/departmentsData';
+import { departmentsData } from '@/data/departmentsData.js';
 
 const validGenders = ["masculino", "feminino", "binary", "non-binary", "outros"] as const;
 const regexDate = /^(\d{2})\/(\d{2})\/(\d{4})$/;

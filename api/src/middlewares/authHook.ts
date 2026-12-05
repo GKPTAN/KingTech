@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import { ROLES } from "@/utils/roles";
+import { ROLES } from "@/utils/roles.js";
 
 export const authHook = async (request: FastifyRequest, reply: FastifyReply) => {
     try {

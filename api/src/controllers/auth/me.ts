@@ -1,5 +1,5 @@
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { Database } from "@/types/database.types";
+import type { Database } from "@/types/database.types.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 interface MeBody {};
