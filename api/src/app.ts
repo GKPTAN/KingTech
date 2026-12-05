@@ -83,11 +83,8 @@ app.setErrorHandler((error: FastifyError, request, reply) => {
 
 app.get("/health", async () => ({ ok: true }));
 
-if (!process.env.VERCEL) {
-    await app.listen({
-        port: Number(process.env.PORT) || 3000,
-        host: "0.0.0.0",
-    });
-}
+await app.listen({
+    port: Number(process.env.PORT) || 3000,
+});
 
 export default app;
