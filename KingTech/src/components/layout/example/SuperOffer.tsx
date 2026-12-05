@@ -26,7 +26,7 @@ const SuperOffer = () => {
 
           <div className="super-offer__details">
             <span className="super-offer__badge">
-              {exampleProduct.discount_pix} OFF no Pix
+              {exampleProduct.descount_pix} OFF no Pix
             </span>
 
             <h3>{exampleProduct.name}</h3>
