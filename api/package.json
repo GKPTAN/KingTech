@@ -16,7 +16,6 @@
   "license": "MIT",
   "author": "GKPTAN",
   "type": "module",
-  "main": "app.js",
   "scripts": {
     "test": "vitest",
     "test:ui": "vitest --ui",
