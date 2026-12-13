@@ -1,0 +1,72 @@
+@media (max-width: 800px) {
+  .profile {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    gap: 1rem;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+
+  .profile > section {
+    padding: 1.4rem;
+  }
+
+  .profile .address_profile {
+    min-height: 130px;
+  }
+}
+
+@media (max-width: 500px) {
+  .profile {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+
+  .profile > section {
+    padding: 1.1rem;
+    border-radius: 11px;
+  }
+
+  .profile > section h2 {
+    margin-bottom: 1.1rem;
+    font-size: 1.05rem;
+  }
+
+  .profile .data_change {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .profile .data_change button {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .profile .change-form {
+    padding: 1rem;
+  }
+
+  .profile .profile-change-form .button-form,
+  .profile .profile-change-form > button[type="button"] {
+    width: 100%;
+  }
+
+  .profile .data_account {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .profile .data_account button {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile *,
+  .profile *::before,
+  .profile *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

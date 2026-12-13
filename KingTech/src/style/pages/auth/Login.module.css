@@ -18,6 +18,14 @@
     margin-bottom: 1rem;
     position: relative;
 }
+.demo_info {
+    margin: 0 0 1rem;
+    color: #233e4d;
+    text-align: center;
+}
+.demo_info strong {
+    overflow-wrap: anywhere;
+}
 .login_form p {
     width: 100%;
     display: flex;

@@ -1,0 +1,223 @@
+.profile {
+    --profile-dark: #012b29;
+    --profile-green: #047973;
+    --profile-yellow: #f9cb40;
+    --profile-text: #233d4d;
+    --profile-muted: #64748b;
+    --profile-border: #e2e8f0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+    color: var(--profile-text);
+}
+.profile > section {
+    min-width: 0;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid rgba(35, 61, 77, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(2, 16, 18, 0.06);
+}
+.profile > section h2 {
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px solid #eef2f4;
+    color: var(--profile-dark);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+.profile .data_change {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+.profile .data_change button {
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--profile-green);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--profile-green);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.profile .data_change button:hover {
+    background: var(--profile-green);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(4, 121, 115, 0.18);
+    transform: translateY(-1px);
+}
+.profile .change-form {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(4, 121, 115, 0.18);
+    border-radius: 10px;
+    background: #f7faf9;
+}
+.profile .change-form h3 {
+    margin: 0 0 1rem;
+    color: var(--profile-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.profile .profile-change-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+.profile .profile-change-form .input_container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+}
+.profile .profile-change-form .input_container input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 0.9rem;
+    box-sizing: border-box;
+    border: 1px solid var(--profile-border);
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--profile-text);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.profile .profile-change-form .input_container input::placeholder {
+    color: var(--profile-muted);
+    opacity: 1;
+}
+.profile .profile-change-form .input_container input:focus {
+    border-color: var(--profile-green);
+    box-shadow: 0 0 0 3px rgba(4, 121, 115, 0.12);
+}
+.profile .profile-change-form .input_container input.error {
+    border-color: #d32f2f;
+}
+.profile .profile-change-form .input_container .error_message {
+    margin-top: 0.35rem;
+    color: #d32f2f;
+    font-size: 0.85rem;
+}
+.profile .profile-change-form .button-form {
+    min-height: 44px;
+    padding: 0.7rem 1.2rem;
+    border: 0;
+    border-radius: 8px;
+    background: var(--profile-dark);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease,
+        transform 0.2s ease, box-shadow 0.2s ease;
+}
+.profile .profile-change-form .button-form:hover:not(:disabled) {
+    background: var(--profile-yellow);
+    color: var(--profile-dark);
+    box-shadow: 0 5px 14px rgba(1, 43, 41, 0.16);
+    transform: translateY(-1px);
+}
+.profile .profile-change-form > button[type="button"] {
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--profile-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--profile-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease,
+        background-color 0.2s ease;
+}
+.profile .profile-change-form > button[type="button"]:hover {
+    border-color: var(--profile-green);
+    color: var(--profile-green);
+    background: #f2fbfa;
+}
+.profile .profile-change-form .button-form:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+.profile .profile-change-form .button-form > .loader {
+    --loader-color: var(--profile-yellow);
+}
+.profile .data_account {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.profile .data_account input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 0.9rem;
+    box-sizing: border-box;
+    border: 1px solid var(--profile-border);
+    border-radius: 8px;
+    outline: none;
+    background: #fbf3fc;
+    color: var(--profile-text);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.profile .data_account input::placeholder {
+    color: var(--profile-muted);
+    opacity: 1;
+}
+.profile .data_account input:hover {
+  border-color: #9ab8b6;
+}
+
+.profile .data_account input:focus {
+  border-color: var(--profile-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(4, 121, 115, 0.12);
+}
+
+.profile .data_account button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 46px;
+  margin-top: 0.25rem;
+  padding: 0.75rem 1.35rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--profile-dark);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile .data_account button:hover {
+  background: var(--profile-yellow);
+  color: var(--profile-dark);
+  box-shadow: 0 5px 14px rgba(1, 43, 41, 0.16);
+  transform: translateY(-1px);
+}
+
+.profile button:focus-visible {
+  outline: 3px solid rgba(249, 203, 64, 0.8);
+  outline-offset: 3px;
+}
+
+.profile .address_profile {
+  min-height: 180px;
+}

@@ -18,6 +18,7 @@ import Favorites from './routes/Favorites';
 import Home from './routes/Home';
 import Login from './pages/account/Login';
 import ProductPage from './routes/ProductPage';
+import Profile from './pages/account/Dashboard/Profile';
 import Registro from './pages/account/Registro';
 import ResultSearch from './pages/search/ResultSearch';
 import Support from './routes/Support';
@@ -54,6 +55,12 @@ const router = createBrowserRouter([
                 <Dashboard />
               </AuthGuard>
             ),
+            children: [
+              {
+                path: "profile",
+                element: <Profile />,
+              }
+            ]
           },
         ],
       },

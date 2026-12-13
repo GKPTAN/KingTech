@@ -33,15 +33,15 @@ const Login = () => {
 
     const userData = {
       email,
-      password
-    }
+      password,
+    };
 
     const validation = await validateDataLogin(userData);
 
     if (typeof validation === "object") {
       setDisabled(false);
       setErrorZod({
-        [validation.field]: validation.message || "campo inválido"
+        [validation.field]: validation.message || "campo inválido",
       });
       return validation;
     }
@@ -56,12 +56,13 @@ const Login = () => {
       setDisabled(false);
       const fieldApi = result.field as LoginFields;
       setErrorApi({
-        [fieldApi]: result.message || "Ocorreu um erro, tente novamente mais tarde"
-      })
-    };
+        [fieldApi]:
+          result.message || "Ocorreu um erro, tente novamente mais tarde",
+      });
+    }
 
     return result;
-  }
+  };
 
   return (
     <>
@@ -73,7 +74,7 @@ const Login = () => {
           buttonAction="Entrar"
           disabled={disabled}
         >
-          <CustomInput 
+          <CustomInput
             type="email"
             name="email"
             id="email_user"
@@ -82,7 +83,7 @@ const Login = () => {
             placeholder="E-mail"
             required
           />
-          <CustomInput 
+          <CustomInput
             type={displayPass ? `text` : `password`}
             name="password"
             className="input_password"
@@ -93,18 +94,33 @@ const Login = () => {
             placeholder="Senha"
             required
           >
-            <button type="button" onClick={() => setDisplayPass((prev) => !prev)}>
+            <button
+              type="button"
+              onClick={() => setDisplayPass((prev) => !prev)}
+            >
               {displayPass ? <TbEye /> : <TbEyeOff />}
             </button>
           </CustomInput>
         </Form>
+        <p className={styles.demo_info}>
+          Conta de demonstração do usuário <br /> e-mail: <strong>user@kingtech.com</strong> <br />
+          senha: <strong>0&=u"user"_X</strong> <br />
+          <br />
+          Conta de demonstração do admin <br />
+          e-mail: <strong>admin@kingtech.com</strong> <br />
+          senha: <strong>0&=u"admin"_X</strong>
+        </p>
         <div>
-          <p>Não tem uma conta? <Link to="/account/register">Registra-se</Link></p>
-          <p><Link to={"/"}>Esqueceu a senha?</Link></p>
+          <p>
+            Não tem uma conta? <Link to="/account/register">Registra-se</Link>
+          </p>
+          <p className="reset_password">
+            esqueceu a senha?
+          </p>
         </div>
       </section>
     </>
   );
 };
 
-export default Login
+export default Login;
