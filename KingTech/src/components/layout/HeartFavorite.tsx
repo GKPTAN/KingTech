@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { RiHeartFill, RiHeartLine } from "react-icons/ri";
 
+import { favoritesQueryKey, useFavorites } from "@/hooks/useFavorites";
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import AxiosConfig from "@/config/AxiosConfig";
@@ -25,40 +27,29 @@ const HeartFavorite = ({ product_id }: HeartFavoriteProps) => {
   const animationTimerRef = useRef<number | null>(null);
 
   const { user, setGlobalMessage, setGlobalStatus } = useAuth();
+  const { data: favorites, isPending, isError } = useFavorites();
+  const queryClient = useQueryClient();
 
   const warningTimerRef = useRef<number | null>(null);
+  const productId = String(product_id);
 
   let widthWindow = useWidthWindow();
 
-  let mediaQuery = 30;
+  let mediaQuery = widthWindow <= 1024 ? 20 : 30;
 
-  if (widthWindow <= 1024) {
-    mediaQuery = 20;
-  }
+  const isFavoriteInCache =
+    favorites?.some((favorite) => favorite.id === productId) ?? false;
 
   useEffect(() => {
-    let active = true;
+    const favorite = Boolean(user?.id) && isFavoriteInCache;
 
-    const loadFavorite = async () => {
-      try {
-        const response = await AxiosConfig.get(`user/favorites/${product_id}`);
+    favoriteRef.current = favorite;
+    confirmedRef.current = favorite;
+    setIsFavorite(favorite);
+  }, [user?.id, productId, isFavoriteInCache]);
 
-        if (!active) return;
-
-        const favorite = Boolean(response.data.isFavorite);
-        favoriteRef.current = favorite;
-        confirmedRef.current = favorite;
-        setIsFavorite(favorite);
-      } catch (error) {
-        console.error("Erro ao buscar favorito:", error);
-      }
-    };
-
-    loadFavorite();
-
+  useEffect(() => {
     return () => {
-      active = false;
-
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
@@ -66,32 +57,42 @@ const HeartFavorite = ({ product_id }: HeartFavoriteProps) => {
       if (animationTimerRef.current !== null) {
         window.clearTimeout(animationTimerRef.current);
       }
+    };
+  }, [product_id, user?.id]);
 
+  useEffect(() => {
+    return () => {
       if (warningTimerRef.current !== null) {
         window.clearTimeout(warningTimerRef.current);
       }
     };
-  }, [product_id]);
+  }, []);
 
-  const showLoginWarning = () => {
+  const showMessage = (message: string) => {
+    setGlobalStatus("error");
+    setGlobalMessage(message);
+
     if (warningTimerRef.current !== null) {
       window.clearTimeout(warningTimerRef.current);
     }
 
-    setGlobalStatus("error");
-    setGlobalMessage(
-      "Faça login para adicionar produtos aos favoritos.",
-    );
-
     warningTimerRef.current = window.setTimeout(() => {
       setGlobalStatus(null);
       setGlobalMessage("");
+      warningTimerRef.current = null;
     }, 5000);
   };
 
   const handleClick = () => {
     if (!user) {
-      showLoginWarning();
+      showMessage("Faça login para adicionar produtos aos favoritos.");
+      return;
+    }
+
+    if (isPending && !favorites) return;
+
+    if (isError && !favorites) {
+      showMessage("Não foi possível carregar seus favoritos. Tente novamente.");
       return;
     }
 
@@ -109,6 +110,7 @@ const HeartFavorite = ({ product_id }: HeartFavoriteProps) => {
 
       animationTimerRef.current = window.setTimeout(() => {
         setAnimate(false);
+        animationTimerRef.current = null;
       }, 700);
     } else {
       setAnimate(false);
@@ -130,16 +132,24 @@ const HeartFavorite = ({ product_id }: HeartFavoriteProps) => {
         }
 
         confirmedRef.current = nextFavorite;
+        await queryClient.invalidateQueries({
+          queryKey: favoritesQueryKey(user.id),
+        });
       } catch (error) {
         console.error("Erro ao atualizar favorito:", error);
 
         favoriteRef.current = confirmedRef.current;
         setIsFavorite(confirmedRef.current);
+        showMessage("Não foi possível atualizar o favorito. Tente novamente.");
       } finally {
         setLoading(false);
+        timerRef.current = null;
       }
     }, 600);
   };
+
+  const buttonDisabled =
+    loading || (Boolean(user) && isPending && !favorites);
 
   return (
     <div className={`heart_bubbly_wrapper ${animate ? "animate" : ""}`}>
@@ -153,8 +163,14 @@ const HeartFavorite = ({ product_id }: HeartFavoriteProps) => {
           )
         }
         className={`heart_bubbly ${isFavorite ? "favorite" : ""}`}
-        disabled={loading}
+        disabled={buttonDisabled}
         onClick={handleClick}
+        aria-label={
+          isFavorite
+            ? "Remover dos favoritos"
+            : "Adicionar aos favoritos"
+        }
+        aria-pressed={isFavorite}
       />
       {animate && (
         <>

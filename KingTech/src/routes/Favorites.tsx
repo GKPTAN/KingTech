@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ClipLoader } from 'react-spinners';
 import { MdLocalOffer } from 'react-icons/md';
 
+import { useFavorites } from '@/hooks/useFavorites';
 import { useWidthWindow } from '@/hooks/useWindowWidth';
-
-import AxiosConfig from '@/config/AxiosConfig';
 
 import { useAuth } from '@/context/useAuth';
  
@@ -16,69 +14,15 @@ import ProductCard from '@/components/layout/ProductCard';
 import '@/style/Favorites.css';
 import '@/style/responsive/routes/Favorites/Favorites.responsive.css';
 
-interface FavoriteProduct {
-  id: string;
-  name: string;
-  img: string;
-  alt: string;
-  prevPrice: number | null;
-  price: number;
-}
-
-interface FavoritesResponse {
-  data: {
-    favorites: FavoriteProduct[];
-  };
-}
-
 const Favorites = () => {
-  const [favorites, setFavorites] = useState<FavoriteProduct[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const { user } = useAuth();
+  const favoritesQuery = useFavorites();
+
+  const favorites = favoritesQuery.data ?? [];
+  const loading = favoritesQuery.isPending;
+  const error = favoritesQuery.isError && favoritesQuery.data === undefined;
 
   let widthWindow = useWidthWindow();
-
-  useEffect(() => {
-    let active = true;
-
-    if (!user) {
-      setFavorites([]);
-      setLoading(false);
-      return;
-    }
-
-    const loadFavorites = async () => {
-      setLoading(true);
-      setError("");
-
-      try {
-        const response = await AxiosConfig.get<FavoritesResponse>(
-          "user/favorites",
-        );
-
-        if (!active) return;
-
-        setFavorites(response.data.data.favorites);
-      } catch (error) {
-        console.error("Erro ao carregar favoritos:", error);
-
-        if (active) {
-          setError("Não foi possível carregar seus favoritos.");
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadFavorites();
-
-    return () => {
-      active = false;
-    };
-  }, [user]);
 
   return (
     <div className="favorites">

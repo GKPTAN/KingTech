@@ -5,7 +5,6 @@ import { favoriteParamsSchema } from "../utils/validation/validateUserActions.js
 import { authHook } from "../middlewares/authHook.js";
 
 import {
-  getFavoriteController,
   addFavoriteController,
   removeFavoriteController,
   favoritesController
@@ -16,18 +15,6 @@ const UserRoutes = async (
   options: FastifyPluginOptions,
 ) => {
   const app = fastify.withTypeProvider<ZodTypeProvider>();
-
-  app.get(
-    "/favorites/:product_id",
-    {
-      preHandler: [authHook],
-      schema: {
-        params: favoriteParamsSchema,
-      },
-    },
-    (request, reply) =>
-      getFavoriteController(request, reply, fastify.supabase),
-  );
 
   app.get(
     "/favorites",

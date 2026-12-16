@@ -37,16 +37,8 @@ interface FavoriteParams {
   product_id: string;
 }
 
-interface FavoriteStatusResponse {
-  isFavorite: boolean;
-}
-
 type FavoriteRequest = FastifyRequest<{
   Params: FavoriteParams;
-}>;
-
-type FavoriteStatusReply = FastifyReply<{
-  Reply: SucessResponse<FavoriteStatusResponse> | ErrorResponse;
 }>;
 
 type FavoriteActionReply = FastifyReply<{
@@ -68,40 +60,6 @@ const toFavoriteProduct = (
     prevPrice: product.prev_price,
     price: product.price_in_card_store,
   };
-};
-
-export const getFavoriteController = async (
-  request: FavoriteRequest,
-  reply: FavoriteStatusReply,
-  supabase: SupabaseClient<Database>,
-) => {
-  const { product_id } = request.params;
-
-  try {
-    const { data, error } = await supabase
-      .from("favorites")
-      .select("product_id")
-      .eq("user_id", request.user.id)
-      .eq("product_id", product_id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    return reply.status(200).send({
-      error: false,
-      technicalError: false,
-      message: "",
-      isFavorite: Boolean(data),
-    });
-  } catch (error) {
-    console.error("Erro ao verificar favorito:", error);
-
-    return reply.status(500).send({
-      error: true,
-      technicalError: false,
-      message: "Erro no servidor, tente novamente mais tarde",
-    });
-  }
 };
 
 export const addFavoriteController = async (
