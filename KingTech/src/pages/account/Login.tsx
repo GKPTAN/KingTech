@@ -102,14 +102,6 @@ const Login = () => {
             </button>
           </CustomInput>
         </Form>
-        <p className={styles.demo_info}>
-          Conta de demonstração do usuário <br /> e-mail: <strong>user@kingtech.com</strong> <br />
-          senha: <strong>0&=u"user"_X</strong> <br />
-          <br />
-          Conta de demonstração do admin <br />
-          e-mail: <strong>admin@kingtech.com</strong> <br />
-          senha: <strong>0&=u"admin"_X</strong>
-        </p>
         <div>
           <p>
             Não tem uma conta? <Link to="/account/register">Registra-se</Link>
@@ -118,6 +110,14 @@ const Login = () => {
             esqueceu a senha?
           </p>
         </div>
+        <p className={styles.demo_info}>
+          Conta de demonstração do usuário <br /> e-mail: <strong>user@kingtech.com</strong> <br />
+          senha: <strong>0&=u"user"_X</strong> <br />
+          <br />
+          Conta de demonstração do admin <br />
+          e-mail: <strong>admin@kingtech.com</strong> <br />
+          senha: <strong>0&=u"admin"_X</strong>
+        </p>
       </section>
     </>
   );

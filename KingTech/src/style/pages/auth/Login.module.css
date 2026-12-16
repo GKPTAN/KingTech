@@ -19,7 +19,7 @@
     position: relative;
 }
 .demo_info {
-    margin: 0 0 1rem;
+    margin: 1rem 0 0;
     color: #233e4d;
     text-align: center;
 }
@@ -123,8 +123,21 @@
     color: #012B29;
     text-decoration: underline;
 }
+@media (max-width: 425px) {
+    .login_form :global(.input_container) :global(.input_password) {
+        width: 80%;
+    }
+}
+@media (max-width: 375px) {
+    .login_form :global(.input_container) :global(.input_password) {
+        width: 75%;
+    }
+}
 @media (max-width: 350px) {
     .login div p {
         font-size: 16px;
+    }
+    .login_form :global(.input_container) :global(.input_password) {
+        width: 68%;
     }
 }

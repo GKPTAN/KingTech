@@ -5,16 +5,17 @@ import fastifyCookie from "@fastify/cookie";
 import fastifyMultipart from "@fastify/multipart";
 import AuthRoutes from "./routes/authRoutes.js";
 import ProductRoutes from "./routes/productRoutes.js";
+import UserRoutes from "./routes/userRoutes.js";
 import { fileURLToPath } from "url";
 import fastify, {type FastifyError} from "fastify";
 import fs from "fs";
 import { serializerCompiler, validatorCompiler } from "fastify-type-provider-zod";
 
-// const __filename = fileURLToPath(import.meta.url);
-// const __dirname = path.dirname(__filename);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-// const cert = fs.readFileSync(path.join(__dirname, "/certificates/cert.pem"));
-// const key = fs.readFileSync(path.join(__dirname, "/certificates/key.pem"));
+const cert = fs.readFileSync(path.join(__dirname, "/certificates/cert.pem"));
+const key = fs.readFileSync(path.join(__dirname, "/certificates/key.pem"));
 
 const allowedOrigins = [
     "http://localhost:5173",
@@ -38,10 +39,10 @@ const app = fastify({
             }
         }
     },
-    // https: {
-    //     key,
-    //     cert,
-    // },
+    https: {
+        key,
+        cert,
+    },
 });
 
 app.setValidatorCompiler(validatorCompiler);
@@ -64,6 +65,7 @@ app.register(fastifyCookie, {
 });
 app.register(AuthRoutes, { prefix: "/auth" });
 app.register(ProductRoutes, { prefix: "/products" });
+app.register(UserRoutes, {prefix: "/user"});
 app.decorate('supabase', supabase);
 
 app.setErrorHandler((error: FastifyError, request, reply) => {

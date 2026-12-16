@@ -60,7 +60,7 @@ const ProductCard = ({mode, name, id, img, price, alt, prevPrice, button, cart}:
               value={rating}
               readOnly={true}
             />
-            <HeartFavorite />
+            <HeartFavorite product_id={id}/>
           </div>
         )}
         <img className="img_product" src={img} width={150} height={150} alt={alt} />
@@ -84,7 +84,7 @@ const ProductCard = ({mode, name, id, img, price, alt, prevPrice, button, cart}:
                   readOnly={true}
                   className='rating-star'
                 />
-                <HeartFavorite />
+                <HeartFavorite product_id={id}/>
               </div>
               <h3 className="name-product">
                 <div className='royalty'>
@@ -104,7 +104,7 @@ const ProductCard = ({mode, name, id, img, price, alt, prevPrice, button, cart}:
                   value={rating}
                   readOnly={true}
                 />
-                <HeartFavorite />
+                <HeartFavorite product_id={id}/>
               </div>
             )}
             <p className="prev-price"><del>{prevPrice ? (prevPrice).toLocaleString("pt-BR", {minimumFractionDigits: 2}): ""}</del></p>

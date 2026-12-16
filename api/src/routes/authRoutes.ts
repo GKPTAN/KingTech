@@ -10,7 +10,7 @@ import {
   UserDataRegisterSchema,
   UserDataLoginSchema,
   UserVerifySchema,
-} from "../utils/validateData.js";
+} from "../utils/validation/validateAuthData.js";
 import loginController from "../controllers/auth/login.js";
 import logoutController from "../controllers/auth/logout.js";
 import meController from "../controllers/auth/me.js";

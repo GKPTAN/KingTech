@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../../../types/database.types.js";
 import type { ErrorResponse, SucessResponse } from "../../../types/response.js";
-import type { DisplayProductsDepartmentsQuery } from "../../../utils/validateData.js";
+import type { DisplayProductsDepartmentsQuery } from "../../../utils/validation/validateProductData.js";
 
 type DepartmentProductRow = Pick<
   Database["public"]["Tables"]["products"]["Row"],
@@ -32,7 +32,7 @@ const normalize = (value: string) => value.trim().toLocaleLowerCase("pt-BR");
 
 const matchesSelectedFilters = (
   tags: string[] | null,
-  filters: Record<string, string[]>
+  filters: Record<string, string[]>,
 ) => {
   const activeGroups = Object.values(filters).filter(
     (values) => values.length > 0,
@@ -42,10 +42,11 @@ const matchesSelectedFilters = (
 
   const normalizedTags = (tags ?? []).map(normalize).filter(Boolean);
 
-  return activeGroups.every((values) => 
-    values.some((filterValue) => normalizedTags.some((tag) => 
-      normalize(filterValue).includes(tag))),
-  )
+  return activeGroups.every((values) =>
+    values.some((filterValue) =>
+      normalizedTags.some((tag) => normalize(filterValue).includes(tag)),
+    ),
+  );
 };
 
 const toDepartmentProduct = (
@@ -93,15 +94,12 @@ const displayProductsDepartmentsController = async (
 
     if (releasesError || !productReleases) throw releasesError;
 
-    const {
-      data: productRows,
-      error,
-    } = await supabase
+    const { data: productRows, error } = await supabase
       .from("products")
       .select("id, name, img, prev_price, price_in_card_store, tags")
       .eq("department", department)
       .eq("subcategory", subcategory)
-      .order("name", { ascending: true })
+      .order("name", { ascending: true });
 
     if (error) throw error;
 
@@ -109,7 +107,7 @@ const displayProductsDepartmentsController = async (
       throw new Error("A consulta não retornou os produtos");
     }
 
-    const filteredRows = productRows.filter((product) => 
+    const filteredRows = productRows.filter((product) =>
       matchesSelectedFilters(product.tags, filters),
     );
 

@@ -2,30 +2,39 @@ import type { FastifyReply } from "fastify";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import type { Database } from "../../../../types/database.types.js";
-import type { ErrorResponse, SucessResponse } from "../../../../types/response.js";
-import type { SearchResultsQuery } from "../../../../utils/validateData.js";
+import type {
+  ErrorResponse,
+  SucessResponse,
+} from "../../../../types/response.js";
+import type { SearchResultsQuery } from "../../../../utils/validation/validateProductData.js";
 
 type ResultSearchProductRow = Pick<
   Database["public"]["Tables"]["products"]["Row"],
-  "id" | "name" | "img" | "prev_price" | "price_in_card_store" | "subcategory" | "tags"
+  | "id"
+  | "name"
+  | "img"
+  | "prev_price"
+  | "price_in_card_store"
+  | "subcategory"
+  | "tags"
 >;
 
 interface ProductResult {
-    id: string;
-    name: string;
-    img: string;
-    alt: string;
-    prevPrice: number | null;
-    price: number;
-    subcategory: string;
+  id: string;
+  name: string;
+  img: string;
+  alt: string;
+  prevPrice: number | null;
+  price: number;
+  subcategory: string;
 }
 
 interface SearchResultsResponse {
-    data: {
-        products: ProductResult[];
-        totalCount: number;
-    }
-};
+  data: {
+    products: ProductResult[];
+    totalCount: number;
+  };
+}
 
 const toResultSearchProduct = (
   product: ResultSearchProductRow,
@@ -41,7 +50,7 @@ const toResultSearchProduct = (
     alt: product.name,
     prevPrice: product.prev_price,
     price: product.price_in_card_store,
-    subcategory: product.subcategory
+    subcategory: product.subcategory,
   };
 };
 
@@ -76,72 +85,73 @@ const matchesSelectedFilters = (
 };
 
 const displayResultsSearchInPageController = async (
-    query: SearchResultsQuery,
-    reply: FastifyReply<{
-        Reply: SucessResponse<SearchResultsResponse> | ErrorResponse
-    }>,
-    supabase: SupabaseClient<Database>
+  query: SearchResultsQuery,
+  reply: FastifyReply<{
+    Reply: SucessResponse<SearchResultsResponse> | ErrorResponse;
+  }>,
+  supabase: SupabaseClient<Database>,
 ) => {
-    const {limit, page, q, filters} = query;
+  const { limit, page, q, filters } = query;
 
-    const term = q.trim();
-    const escapedTerm = escapeLikePattern(term);
+  const term = q.trim();
+  const escapedTerm = escapeLikePattern(term);
 
-    try {
-        const {data: firstProductsData, error: firstError } = await supabase.from("products")
-        .select("id, name, img, prev_price, price_in_card_store, subcategory, tags")
-        .ilike("name", `${escapedTerm}%`)
-        .order("name", { ascending: true })
+  try {
+    const { data: firstProductsData, error: firstError } = await supabase
+      .from("products")
+      .select(
+        "id, name, img, prev_price, price_in_card_store, subcategory, tags",
+      )
+      .ilike("name", `${escapedTerm}%`)
+      .order("name", { ascending: true });
 
-        if (firstError) throw firstError;
+    if (firstError) throw firstError;
 
-        const { data: lastProductsData, error: lastError } = await supabase
-        .from("products")
-        .select("id, name, img, prev_price, price_in_card_store, subcategory, tags")
-        .ilike("name", `%${escapedTerm}%`)
-        .order("name", {ascending: true})
-        
-        if (lastError) throw lastError;
+    const { data: lastProductsData, error: lastError } = await supabase
+      .from("products")
+      .select(
+        "id, name, img, prev_price, price_in_card_store, subcategory, tags",
+      )
+      .ilike("name", `%${escapedTerm}%`)
+      .order("name", { ascending: true });
 
-        const firstIds = new Set(
-            firstProductsData.map((product) => product.id),
-        );
+    if (lastError) throw lastError;
 
-        const productsWithoutDuplicates = [
-            ...firstProductsData,
-            ...lastProductsData.filter(
-                (product) => !firstIds.has(product.id)
-            )
-        ];
+    const firstIds = new Set(firstProductsData.map((product) => product.id));
 
-        const filteredProducts = productsWithoutDuplicates.filter((product) =>
-            matchesSelectedFilters(product.tags, filters),
-        );
+    const productsWithoutDuplicates = [
+      ...firstProductsData,
+      ...lastProductsData.filter((product) => !firstIds.has(product.id)),
+    ];
 
-        const totalCount = filteredProducts.length;
-        const start = (page - 1) * limit;
-        const end = start + limit;
+    const filteredProducts = productsWithoutDuplicates.filter((product) =>
+      matchesSelectedFilters(product.tags, filters),
+    );
 
-        const paginatedProducts = filteredProducts.slice(start, end);
+    const totalCount = filteredProducts.length;
+    const start = (page - 1) * limit;
+    const end = start + limit;
 
-        return reply.status(200).send({
-            error: false,
-            technicalError: false,
-            message: "",
-            data: {
-                products: toResultSearchProducts(paginatedProducts),
-                totalCount,
-            }
-        })
-    } catch (error) {
-        console.error("Erro ao realizar a busca de produtos: ", error);
+    const paginatedProducts = filteredProducts.slice(start, end);
 
-        return reply.status(500).send({
-            error: true,
-            technicalError: false,
-            message: "Erro no servidor, tente novamente mais tarde",
-        });
-    }
-}
+    return reply.status(200).send({
+      error: false,
+      technicalError: false,
+      message: "",
+      data: {
+        products: toResultSearchProducts(paginatedProducts),
+        totalCount,
+      },
+    });
+  } catch (error) {
+    console.error("Erro ao realizar a busca de produtos: ", error);
+
+    return reply.status(500).send({
+      error: true,
+      technicalError: false,
+      message: "Erro no servidor, tente novamente mais tarde",
+    });
+  }
+};
 
 export default displayResultsSearchInPageController;

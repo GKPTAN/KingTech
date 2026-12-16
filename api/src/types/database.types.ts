@@ -20,6 +20,7 @@ export type Database = {
           quantity: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           product_id?: string | null
           quantity?: number | null
@@ -40,6 +41,40 @@ export type Database = {
           },
         ]
       }
+      favorites: {
+        Row: {
+          created_at: string
+          product_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          product_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          product_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "favorites_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "favorites_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_reviews: {
         Row: {
           comment: string | null
@@ -50,6 +85,7 @@ export type Database = {
           rating: number
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           date?: string
@@ -108,6 +144,7 @@ export type Database = {
           tags: string[] | null
           variations: Json[] | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           code: string
@@ -184,6 +221,7 @@ export type Database = {
           role: string | null
           username: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           country: string
@@ -235,6 +273,7 @@ export type Database = {
           verification_code: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           city: string
           country: string
@@ -278,7 +317,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      delete_unverified_profiles: { Args: never; Returns: undefined }
+      delete_unverified_profiles: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
