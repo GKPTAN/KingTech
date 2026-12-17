@@ -16,20 +16,20 @@ export type Database = {
     Tables: {
       cart: {
         Row: {
-          product_id: string | null
-          quantity: number | null
-          user_id: string | null
+          product_id: string
+          quantity: number
+          user_id: string
         }
         ComputedFields: never
         Insert: {
-          product_id?: string | null
-          quantity?: number | null
-          user_id?: string | null
+          product_id: string
+          quantity?: number
+          user_id: string
         }
         Update: {
-          product_id?: string | null
-          quantity?: number | null
-          user_id?: string | null
+          product_id?: string
+          quantity?: number
+          user_id?: string
         }
         Relationships: [
           {

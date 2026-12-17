@@ -3,6 +3,7 @@ import { Swiper, type SwiperClass, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import { RiCloseFill, RiShoppingBasketFill } from "react-icons/ri";
 
+import { useCart } from "@/hooks/useCart";
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import Button from "@/components/layout/Button";
@@ -15,12 +16,15 @@ interface ImageSlideModalProps {
   onClose: () => void;
   price: number;
   alt: string;
+  product_quantity: number;
+  product_id: string | number;
 }
 
-const ImageSlideModal = ({ images, onClose, price, alt }: ImageSlideModalProps) => {
+const ImageSlideModal = ({ images, onClose, price, alt, product_quantity, product_id }: ImageSlideModalProps) => {
   const [image, setImage] = useState(0);
   let widthWindow = useWidthWindow();
   const swiperRef = useRef<SwiperClass | null>(null);
+  const { addProduct, isAdding } = useCart();
 
   return (
     <div className="slider-modal">
@@ -55,8 +59,8 @@ const ImageSlideModal = ({ images, onClose, price, alt }: ImageSlideModalProps) 
           type="button"
           nameAction="Adicionar à cesta"
           className="btn-add-to-cart"
-          disabled={false}
-          onClick={() => {}}
+          disabled={isAdding || product_quantity <= 0}
+          onClick={() => addProduct(product_id)}
           icon={<RiShoppingBasketFill size={widthWindow > 425 ? 30 : 20} />}
         />
       </div>

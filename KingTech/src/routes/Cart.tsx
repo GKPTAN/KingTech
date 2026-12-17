@@ -1,10 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MdDeleteSweep, MdLocalOffer } from "react-icons/md";
+import { ClipLoader } from "react-spinners";
 // import { TbCrown } from "react-icons/tb";
 
 // import { useWidthWindow } from "@/hooks/useWindowWidth";
+
+import { useCart } from "@/hooks/useCart";
 import { useForm } from "@/hooks/useStep";
+
+import { useAuth } from "@/context/useAuth";
 
 import { CartSteps } from "@/types/steps";
 // import { CardMode } from "@/types/products";
@@ -28,36 +33,10 @@ const stepTitles: Record<CartSteps, string> = {
   [CartSteps.CONFIRMATION]: "Confirmação",
 };
 
-const products = [
-  {
-    id: 0,
-    name: "Adaptador Conversor Hdmi Para Vga 25 Cm",
-    img: "https://placehold.co/150x150/jpg",
-    prevPrice: 1200.00,
-    price: 999.99,
-    pricePix: 949.99,
-    priceCard: 979.99,
-    alt: "imagem do produto",
-    brand: "KingTech",
-    code: "KT-ADP-HDVGA-001",
-    tags: ["Adaptador", "Conversor", "Hdmi", "Vga"],
-  },
-  {
-    id: 1,
-    name: "B-Clarin For Tattoo Cicatriza Proteção Para Tatuagens 30Ml",
-    img: "https://placehold.co/150x150/jpg",
-    prevPrice: 1200.00,
-    price: 999.99,
-    pricePix: 949.99,
-    priceCard: 979.99,
-    alt: "imagem do produto",
-    brand: "KingTech",
-    code: "KT-BCF-TAT-002",
-    tags: ["B-Clarin", "Tatuagem", "Cicatrizante"],
-  },
-];
-
 const Cart = () => {
+  const { user, loading: authLoading } = useAuth();
+  const { products, isPending, isError } = useCart();
+
   const handleRemove = () => {};
   // let widthWindow = useWidthWindow();
   const [addressData, setAddressData] = useState({
@@ -86,10 +65,38 @@ const Cart = () => {
 
   const title = stepTitles[currentStep];
 
+  if (!user) {
+    return (
+      <div className="cart aviso">
+        <h2>Faça login para acessar sua cesta</h2>
+        <Link to="/account/login">Entrar</Link>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="cart aviso">
+        <h2>Não foi possível carregar sua cesta</h2>
+        <p>Tente novamente mais tarde.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="cart">
       <title>Cesta</title>
-      {(!products || products.length === 0) && (
+      {authLoading || (user && isPending) && (
+        <div className="cart">
+          <ClipLoader
+            className="load_animation"
+            color="#25967f"
+            speedMultiplier={0.7}
+            size={100}
+          />
+        </div>
+      )}
+      {(products.length === 0) && (
         <div className="aviso">
           <h2>Sua cesta está vazia</h2>
           <p>

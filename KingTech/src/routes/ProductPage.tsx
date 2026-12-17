@@ -7,6 +7,7 @@ import { RiShoppingBasketFill } from "react-icons/ri";
 import { Link, useParams } from "react-router-dom";
 import Rating from "@mui/material/Rating";
 
+import { useCart } from "@/hooks/useCart";
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import { useProductService } from "@/services/productService";
@@ -41,6 +42,7 @@ const ProductPage = () => {
   const { id } = useParams<{ id: string; name: string }>();
 
   const { getProductData } = useProductService();
+  const { addProduct, isAdding } = useCart();
 
   const productQuery = useQuery({
     queryKey: ["product-data", id],
@@ -111,6 +113,8 @@ const ProductPage = () => {
             onClose={() => setShowImageModal(false)}
             price={product.price_pix ?? ""}
             alt={product.name ?? ""}
+            product_quantity={product.quantity}
+            product_id={product.id}
           />
         )}
 
@@ -152,7 +156,7 @@ const ProductPage = () => {
             icon={<PiShareNetwork size={widthWindow > 600 ? 30 : 20} />}
             disabled={false}
           />
-          <HeartFavorite />
+          <HeartFavorite product_id={product.id}/>
         </div>
 
         <div className="product-info">
@@ -251,8 +255,8 @@ const ProductPage = () => {
             type="button"
             nameAction="Adicionar à cesta"
             className="add-to-cart"
-            disabled={false}
-            onClick={() => {}}
+            disabled={isAdding || product.quantity <= 0}
+            onClick={() => addProduct(product.id)}
             icon={<RiShoppingBasketFill size={30} />}
           />
 
