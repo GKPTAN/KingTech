@@ -85,6 +85,8 @@ const ProductPage = () => {
             onClose={() => setShowImageModal(false)}
             price={product.price_pix ?? ""}
             alt={product.name ?? ""}
+            product_id={product.id}
+            product_quantity={product.quantity}
           />
         )}
 
@@ -123,7 +125,7 @@ const ProductPage = () => {
             icon={<PiShareNetwork size={widthWindow > 600 ? 30 : 20} />}
             disabled={false}
           />
-          <HeartFavorite />
+          <HeartFavorite product_id={product.id}/>
         </div>
 
         <div className="product-info">
