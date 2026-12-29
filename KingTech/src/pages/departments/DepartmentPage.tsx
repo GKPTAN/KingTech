@@ -13,6 +13,7 @@ import { useProductService } from "@/services/productService";
 import { CardMode } from "@/types/Products/products";
 
 import type { Department } from "@/data/departmentsData";
+import type { DepartmentProductsResponse } from "@/services/productService";
 import type { SelectedFilters } from "@/types/Products/products";
 
 import Button from "@/components/layout/Button";
@@ -66,7 +67,7 @@ const DepartmentPage = () => {
 
   const productsPerPage = typeView === ViewMode.LIST ? 8 : 20;
 
-  const departmentQuery = useQuery({
+  const departmentQuery = useQuery<DepartmentProductsResponse["data"], Error>({
     queryKey: [
       "department-products",
       department,

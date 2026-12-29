@@ -10,7 +10,7 @@ import type {
   UserDataLogin,
   UserDataRegister,
 } from "@/types/User/userData";
-import type { ErrorApiResponse, FailedRequest } from "@/types/api";
+import type { ErrorApiResponse, FailedRequest } from "@/types/api/api";
 
 import { AuthContext } from "./useAuth";
 

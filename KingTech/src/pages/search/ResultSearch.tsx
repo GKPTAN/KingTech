@@ -10,6 +10,7 @@ import { useProductService } from "@/services/productService";
 
 import { CardMode } from "@/types/Products/products";
 
+import type { SearchProductsResponse } from "@/services/productService";
 import type { SelectedFilters } from "@/types/Products/products";
 
 import Filter from "@/components/layout/Filter";
@@ -53,7 +54,7 @@ const ResultSearch = () => {
     return result.data;
   };
 
-  const searchQuery = useQuery({
+  const searchQuery = useQuery<SearchProductsResponse["data"], Error>({
     queryKey: [
       "product-search-results",
       term,
@@ -66,7 +67,7 @@ const ResultSearch = () => {
       fetchSearchPage(currentPage, productsPerPage, selectedFilters),
   });
 
-  const filterProductsQuery = useQuery({
+  const filterProductsQuery = useQuery<SearchProductsResponse["data"], Error>({
     queryKey: ["product-search-filter-options", term],
     enabled: term.length >= 2,
     queryFn: () => fetchSearchPage(1, 20, {}),

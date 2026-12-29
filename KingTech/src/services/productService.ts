@@ -4,7 +4,7 @@ import AxiosConfig from "@/config/AxiosConfig";
 
 import { useAuth } from "@/context/useAuth";
 
-import type { ErrorApiResponse, SucessApiResponse } from "@/types/api";
+import type { ErrorApiResponse, SucessApiResponse } from "@/types/api/api";
 import type { AxiosError } from "axios";
 import type { CreateProduct } from "@/types/Products/products";
 import type { Department, Subcategory } from "@/data/departmentsData";

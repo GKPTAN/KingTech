@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-import type { AuthContextData } from "@/types/api";
+import type { AuthContextData } from "@/types/api/api";
 
 export const AuthContext = createContext<AuthContextData | null>(null);
 

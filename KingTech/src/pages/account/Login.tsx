@@ -6,7 +6,7 @@ import { validateDataLogin } from "@/utils/validateData";
 
 import { useAuth } from "@/context/useAuth";
 
-import type { LoginFields } from "@/types/api";
+import type { LoginFields } from "@/types/api/api";
 
 import CustomInput from "@/components/layout/form/CustomInput";
 import Form from "@/components/Form";

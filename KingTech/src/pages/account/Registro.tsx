@@ -7,7 +7,7 @@ import { validateDataRegister } from "@/utils/validateData";
 import { useAuth } from "@/context/useAuth";
 
 import type { UserDataRegister } from "@/types/User/userData";
-import type { ErrorApiResponse } from "@/types/api";
+import type { ErrorApiResponse } from "@/types/api/api";
 
 import CustomInput from "@/components/layout/form/CustomInput";
 import Form from "@/components/Form";

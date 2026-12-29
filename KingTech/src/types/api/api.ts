@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
-import type { CreateProduct } from "./products";
+import type { CreateProduct } from "../Products/products";
 import type { TypeStatus } from "@/context/AuthContext";
-import type { User, UserDataLogin, UserDataRegister } from "./userData";
+import type { User, UserDataLogin, UserDataRegister } from "../User/userData";
 import type { Dispatch, SetStateAction } from "react";
 
 type ServerErrorLog = string | Record<string, unknown> | null;
