@@ -75,6 +75,262 @@ export type Database = {
           },
         ]
       }
+      order_addresses: {
+        Row: {
+          cep: string
+          city: string
+          complement: string | null
+          created_at: string
+          id: string
+          neighborhood: string
+          number: string
+          order_id: string
+          recipient_name: string
+          state: string
+          street: string
+        }
+        ComputedFields: never
+        Insert: {
+          cep: string
+          city: string
+          complement?: string | null
+          created_at?: string
+          id?: string
+          neighborhood: string
+          number: string
+          order_id: string
+          recipient_name: string
+          state: string
+          street: string
+        }
+        Update: {
+          cep?: string
+          city?: string
+          complement?: string | null
+          created_at?: string
+          id?: string
+          neighborhood?: string
+          number?: string
+          order_id?: string
+          recipient_name?: string
+          state?: string
+          street?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_addresses_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_history: {
+        Row: {
+          archived_at: string
+          id: string
+          order_number: string
+          original_order_id: string
+          purchased_at: string
+          snapshot: NonNullable<Json>
+          status: string
+          status_message: string | null
+          subtotal: number
+          total_amount: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string
+          id?: string
+          order_number: string
+          original_order_id: string
+          purchased_at: string
+          snapshot: NonNullable<Json>
+          status: string
+          status_message?: string | null
+          subtotal: number
+          total_amount: number
+          user_id: string
+        }
+        Update: {
+          archived_at?: string
+          id?: string
+          order_number?: string
+          original_order_id?: string
+          purchased_at?: string
+          snapshot?: NonNullable<Json>
+          status?: string
+          status_message?: string | null
+          subtotal?: number
+          total_amount?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_history_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          product_code: string
+          product_id: string | null
+          product_image: string | null
+          product_name: string
+          quantity: number
+          total_price: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          product_code: string
+          product_id?: string | null
+          product_image?: string | null
+          product_name: string
+          quantity: number
+          total_price: number
+          unit_price: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          product_code?: string
+          product_id?: string | null
+          product_image?: string | null
+          product_name?: string
+          quantity?: number
+          total_price?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          id: string
+          order_number: string
+          processing_reason: string | null
+          status: string
+          status_message: string | null
+          stock_deadline_at: string | null
+          subtotal: number
+          total_amount: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_number: string
+          processing_reason?: string | null
+          status?: string
+          status_message?: string | null
+          stock_deadline_at?: string | null
+          subtotal: number
+          total_amount: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_number?: string
+          processing_reason?: string | null
+          status?: string
+          status_message?: string | null
+          stock_deadline_at?: string | null
+          subtotal?: number
+          total_amount?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          expires_at: string | null
+          id: string
+          installments: number | null
+          method: string
+          order_id: string
+          paid_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          installments?: number | null
+          method: string
+          order_id: string
+          paid_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          installments?: number | null
+          method?: string
+          order_id?: string
+          paid_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_reviews: {
         Row: {
           comment: string | null
@@ -317,9 +573,31 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      advance_paid_card_pix_orders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      confirm_delivery_and_archive: {
+        Args: { p_order_id: string; p_user_id: string }
+        Returns: Json
+      }
+      create_order: {
+        Args: {
+          p_address: Json
+          p_items: Json
+          p_order_number: string
+          p_payment: Json
+          p_user_id: string
+        }
+        Returns: Json
+      }
       delete_unverified_profiles: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      process_boleto_lifecycle: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
     }
     Enums: {

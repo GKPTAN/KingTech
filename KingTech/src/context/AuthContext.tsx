@@ -5,7 +5,11 @@ import { AuthError, createClient } from "@supabase/supabase-js";
 
 import AxiosConfig from "@/config/AxiosConfig";
 
-import type { User, UserDataLogin, UserDataRegister } from "@/types/userData";
+import type {
+  User,
+  UserDataLogin,
+  UserDataRegister,
+} from "@/types/User/userData";
 import type { ErrorApiResponse, FailedRequest } from "@/types/api";
 
 import { AuthContext } from "./useAuth";
@@ -157,7 +161,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
               role: supaUser.user_metadata?.role || "user",
               raw: supaUser,
             });
-            console.log("Sessão: ", data.session)
+            console.log("Sessão: ", data.session);
           } else if (mounted) {
             setUser(null);
           }
@@ -191,7 +195,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     try {
       const response = await AxiosConfig.post(`auth/login`, {
         email,
-        password
+        password,
       });
       if (response?.data?.user) {
         setUser(response.data.user);
@@ -218,7 +222,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           "Erro ao conectar com o servidor, tente novamente mais tarde",
         technicalError: apiError?.technicalError ?? false,
         log: apiError?.error,
-        field: apiError?.field
+        field: apiError?.field,
       };
     }
   };
@@ -268,7 +272,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           "Erro ao conectar com o servidor, tente novamente mais tarde",
         technicalError: apiError?.technicalError ?? false,
         log: apiError?.error,
-        field: apiError?.field
+        field: apiError?.field,
       };
     }
   };
@@ -299,7 +303,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, logout, register, verify, globalStatus, globalMessage, setGlobalMessage, setGlobalStatus}}
+      value={{
+        user,
+        loading,
+        login,
+        logout,
+        register,
+        verify,
+        globalStatus,
+        globalMessage,
+        setGlobalMessage,
+        setGlobalStatus,
+      }}
     >
       {children}
     </AuthContext.Provider>

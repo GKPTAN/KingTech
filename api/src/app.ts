@@ -58,7 +58,7 @@ app.register(fastifyCors, {
     origin: allowedOrigins,
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'],
-    methods: ['GET', 'POST', 'DELETE', 'PUT', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'PUT', 'OPTIONS'],
 });
 app.register(fastifyCookie, {
     secret: secret

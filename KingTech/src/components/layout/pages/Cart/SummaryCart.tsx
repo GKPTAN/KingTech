@@ -1,54 +1,99 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { formatarMoeda } from "@/utils/formatCurrency";
 
-import type { ProductsInCart } from "@/types/products.ts";
-
-import Button from "@/components/layout/Button";
+import type { ProductsInCart } from "@/types/Products/products";
 
 interface SummaryCartProps {
   products: ProductsInCart[];
 }
 
-const SummaryCart = ({products}: SummaryCartProps) => {
-  const priceTotalProducts = products?.reduce((acc, p) => acc + p.price, 0) || 0;
-  const priceSubtotal = products?.reduce((acc, p) => acc + (p.prevPrice ?? 0), 0) || 0;
-  const [valorFrete, setValorFrete] = useState(priceTotalProducts);
-
-  const calcularFrete = (price: number) => {
-    setValorFrete(price + 25);
-  };
+const SummaryCart = ({ products }: SummaryCartProps) => {
+  const priceTotalProducts =
+    products?.reduce(
+      (acc, product) => acc + product.priceCard * (product.quantity ?? 1),
+      0,
+    ) || 0;
+  const priceSubtotal =
+    products?.reduce(
+      (acc, product) =>
+        acc +
+        (product.prevPrice ?? product.priceCard) *
+          (product.quantity ?? 1),
+      0,
+    ) || 0;
+  const priceInPix =
+    products?.reduce(
+      (acc, product) => acc + product.pricePix * (product.quantity ?? 1),
+      0,
+    ) || 0;
+  const totalQuantity =
+    products?.reduce((acc, product) => acc + (product.quantity ?? 1), 0) || 0;
 
   return (
     <div className="summary-cart">
-      <p><strong>Produtos: </strong>{products.length ?? 0}</p>
-      <p className="subtotal">Subtotal: <span style={{opacity: "0.7"}}>{formatarMoeda(priceSubtotal)}</span></p>
-      <div className="cep">
-        <label htmlFor="cep_dest">Frete</label>
-        <input type="text" name="cep" id="cep_dest" placeholder="insira seu cep" minLength={8} maxLength={8} />
-        <Button 
-          type="button"
-          className="btn-cep"
-          nameAction="Calcular frete"
-          disabled={false}
-          onClick={() => calcularFrete(priceTotalProducts)}
-        />
-        <span id="res">Valor com frete: {formatarMoeda(valorFrete)}</span>
+      <div className="price_quantity">
+        <p>Produtos ({totalQuantity})</p>
+        <strong>{formatarMoeda(priceTotalProducts)}</strong>
+      </div>
+      {priceSubtotal > 0 && (
+        <div className="subtotal">
+          <p>Subtotal:</p>
+          <span>{formatarMoeda(priceSubtotal)}</span>
+        </div>
+      )}
+      <div className="frete">
+        <p>Frete:</p>
+        <strong>Grátis</strong>
       </div>
       <div className="info-price">
-        <p className="value-pix">Á vista no pix em {formatarMoeda(priceTotalProducts * 0.70)}, economize <span style={{color: "#047973", fontWeight: "bold"}}>{formatarMoeda(priceTotalProducts - (priceTotalProducts * 0.70))} reais</span></p>
-        <p className="value-card">Á vista no cartão da loja em {formatarMoeda(priceTotalProducts * 0.85)} <br />
-          ou em 10x de {formatarMoeda(Math.floor((priceTotalProducts / 10) * 100) / 100)} sem juros
-        </p>
+        <h3>Formas de pagamento</h3>
+        <div className="pay-methods">
+          <div className="pix">
+            <div className="payment-title">
+              <h4>PIX</h4>
+              {priceTotalProducts > priceInPix && (
+                <strong>
+                  economize {formatarMoeda(priceTotalProducts - priceInPix)}
+                </strong>
+              )}
+            </div>
+            <p className="price_pix">{formatarMoeda(priceInPix)}</p>
+            {priceTotalProducts > priceInPix && (
+              <span>Desconto aplicado no pagamento via pix</span>
+            )}
+          </div>
+          <div className="card">
+            <div className="payment-title">
+              <h4>Cartão de crédito</h4>
+              {priceSubtotal > priceTotalProducts && (
+                <strong>
+                  economize {formatarMoeda(priceSubtotal - priceTotalProducts)}
+                </strong>
+              )}
+            </div>
+            <p className="price_card">{formatarMoeda(priceTotalProducts)}</p>
+            <span>
+              ou em até 10x de {formatarMoeda(priceTotalProducts / 10)}
+            </span>
+          </div>
+        </div>
       </div>
       <div className="special">
-        <label htmlFor="cupom_user">Você tem algum código de cupom?</label>
-        <input type="text" name="cupom" id="cupom_user" placeholder="inserir código do cupom"/>
+        <p>Você tem algum código de cupom?</p>
+        <div className="coupon-field">
+          <input
+            type="text"
+            name="cupom"
+            id="cupom_user"
+            placeholder="Inserir código de cupom"
+          />
+          <button type="button">Aplicar</button>
+        </div>
         <Link to="/">Quer comprar mais produtos?</Link>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SummaryCart
+export default SummaryCart;

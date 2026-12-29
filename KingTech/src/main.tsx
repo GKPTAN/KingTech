@@ -17,6 +17,7 @@ import Error404 from './routes/Error404';
 import Favorites from './routes/Favorites';
 import Home from './routes/Home';
 import Login from './pages/account/Login';
+import Orders from './pages/account/Dashboard/Orders';
 import ProductPage from './routes/ProductPage';
 import Profile from './pages/account/Dashboard/Profile';
 import Registro from './pages/account/Registro';
@@ -59,6 +60,10 @@ const router = createBrowserRouter([
               {
                 path: "profile",
                 element: <Profile />,
+              },
+              {
+                path: "orders",
+                element: <Orders />,
               }
             ]
           },

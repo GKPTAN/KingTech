@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PiShareNetwork } from "react-icons/pi";
 import { RiShoppingBasketFill } from "react-icons/ri";
+import { TbBasketCheck } from "react-icons/tb";
+import { RingLoader } from "react-spinners";
 // import { LiaSearchDollarSolid } from "react-icons/lia";
 // import { TbTruckDelivery } from "react-icons/tb";
 import { Link, useParams } from "react-router-dom";
@@ -10,7 +12,7 @@ import Rating from "@mui/material/Rating";
 import { useCart } from "@/hooks/useCart";
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
-import { useProductService } from "@/services/productService";
+import { type ProductData, useProductService } from "@/services/productService";
 import { formatarMoeda } from "@/utils/formatCurrency";
 
 // import { CardMode } from "@/types/products";
@@ -42,9 +44,9 @@ const ProductPage = () => {
   const { id } = useParams<{ id: string; name: string }>();
 
   const { getProductData } = useProductService();
-  const { addProduct, isAdding } = useCart();
+  const { addProduct, isAdding, isProductInCart } = useCart();
 
-  const productQuery = useQuery({
+  const productQuery = useQuery<ProductData | null, Error>({
     queryKey: ["product-data", id],
     enabled: Boolean(id),
     queryFn: async () => {
@@ -87,6 +89,8 @@ const ProductPage = () => {
   const stockClass = product.quantity > 0 ? "in" : "out";
 
   const brandKey = product.brand.trim().toLowerCase();
+
+  const productIsInCart = isProductInCart(product.id);
 
   return (
     <div className="product-page">
@@ -132,12 +136,14 @@ const ProductPage = () => {
                     onClick={() => setImage(idx)}
                   />
                 ))}
-            <div
-              className="more-images"
-              onClick={() => setShowImageModal(true)}
-            >
-              +{product.img.length - 4}
-            </div>
+            {product.img.length > 4 && (
+              <div
+                className="more-images"
+                onClick={() => setShowImageModal(true)}
+              >
+                +{product.img.length - 4}
+              </div>
+            )}
           </div>
           <div className="info-image">
             <div className="main-image">
@@ -188,10 +194,12 @@ const ProductPage = () => {
           </div>
           <div className="warranty">12 meses de garantia</div>
           <div className="prices">
-            <span className="prev-price">
-              De:{" "}
-              {(product?.prev_price && formatarMoeda(product.prev_price)) ?? ""}
+            {product?.prev_price && (
+              <span className="prev-price">
+                De:{" "}
+                {(product.prev_price && formatarMoeda(product.prev_price)) ?? ""}
             </span>
+            )}
             <span className="price-card">
               <p>
                 No cartão da loja:{" "}
@@ -200,7 +208,7 @@ const ProductPage = () => {
                   ""}
                 <span className="discount">
                   {" "}
-                  -{product.descount ? `${product.descount}%` : ""}
+                  {product.descount ? `-${product.descount}%` : ""}
                 </span>
               </p>
             </span>
@@ -214,7 +222,7 @@ const ProductPage = () => {
               No Pix:{" "}
               {(product?.price_pix && formatarMoeda(product.price_pix)) ?? ""}{" "}
               <span className="discount-pix">
-                -{product.descount_pix ? `${product.descount_pix}%` : ""}
+                {product.descount_pix ? `-${product.descount_pix}%` : ""}
               </span>
             </span>
             <a href="#payment-methods" className="see-more-payments">
@@ -253,11 +261,28 @@ const ProductPage = () => {
           </div>
           <Button
             type="button"
-            nameAction="Adicionar à cesta"
-            className="add-to-cart"
-            disabled={isAdding || product.quantity <= 0}
+            nameAction={
+              isAdding ? "" 
+              : productIsInCart 
+                ? "Adicionado à cesta" 
+                : "Adicionar à cesta"}
+            className={`add-to-cart ${productIsInCart ? `added` : ""}`}
+            disabled={
+              isAdding || 
+              productIsInCart || 
+              product.quantity <= 0
+            }
             onClick={() => addProduct(product.id)}
-            icon={<RiShoppingBasketFill size={30} />}
+            icon={
+              isAdding ? 
+              <RingLoader
+                color="#fff"
+                size={30}
+                aria-label="Loading Spinner"
+              /> : productIsInCart
+                  ? <TbBasketCheck size={30}/> 
+                  : <RiShoppingBasketFill size={30} />
+            }
           />
 
           <Link to="#" className="exchange-policy">

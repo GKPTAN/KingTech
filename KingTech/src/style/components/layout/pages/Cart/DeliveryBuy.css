@@ -1,0 +1,140 @@
+.delivery-buy {
+  width: 100%;
+  max-width: 720px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1rem auto 0;
+}
+
+.delivery-card {
+  min-width: 0;
+  background-color: #fff;
+  border: 1px solid #dfe8e7;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 10px rgba(1, 43, 41, 0.06);
+}
+
+.delivery-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: -1.25rem -1.25rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(90deg, #eef7f6 0%, #f8fbfb 100%);
+  border-bottom: 1px solid #dfe9e8;
+  border-radius: 12px 12px 0 0;
+}
+
+.delivery-card-label {
+  display: inline-block;
+  color: #012b29;
+  border-left: 3px solid #047973;
+  padding-left: 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.15;
+}
+
+.delivery-address-nickname {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-color: #eef7f6;
+  color: #012b29;
+  border-radius: 999px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.delivery-address {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #334846;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.delivery-address strong {
+  color: #012b29;
+  font-size: 1.05rem;
+}
+
+.delivery-address-reference {
+  margin-top: 0.35rem;
+  color: #61706f;
+  font-size: 0.92rem;
+}
+
+.delivery-address-empty {
+  color: #61706f;
+  font-style: italic;
+}
+
+.delivery-estimate {
+  background: linear-gradient(145deg, #ffffff, #f4fbfa);
+}
+
+.delivery-estimate-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.delivery-estimate-main strong {
+  color: #047973;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.delivery-estimate-main span {
+  color: #61706f;
+  font-size: 0.85rem;
+}
+
+.delivery-dates {
+  display: grid;
+  gap: 0.75rem;
+  background-color: #fff;
+  border: 1px solid #e1eae9;
+  border-radius: 9px;
+  padding: 0.85rem;
+}
+
+.delivery-dates div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.delivery-dates span {
+  color: #61706f;
+  font-size: 0.82rem;
+}
+
+.delivery-dates strong {
+  color: #012b29;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+}
+
+.delivery-note {
+  margin: 0.85rem 0 0;
+  color: #61706f;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .delivery-buy {
+    grid-template-columns: 1fr;
+  }
+}

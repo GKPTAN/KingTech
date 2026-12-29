@@ -8,7 +8,7 @@ import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import { useProductService } from "@/services/productService";
 
-import { CardMode } from "@/types/products";
+import { CardMode } from "@/types/Products/products";
 
 import BannerCarrossel from "@/components/layout/banners/BannerCarrossel";
 import CarrosselOffers from "@/components/layout/CarrosselOffers";
@@ -85,7 +85,7 @@ const Home = () => {
 
       if (result.error) {
         throw new Error(result.message);
-      };
+      }
 
       return result.data;
     },
@@ -106,16 +106,18 @@ const Home = () => {
           />
         </div>
 
+        {isPending ? <SkeletonSuperOffer /> : <SuperOffer />}
+
         {isPending ? (
-          <SkeletonSuperOffer />
-        ): (
-          <SuperOffer />
-        )}
-        
-        {isPending ? (
-          <SkeletonSlider slidesNumber={slidesToShow}/>
+          <SkeletonSlider slidesNumber={slidesToShow} />
         ) : isError ? (
-          <div><p className="alert">{error instanceof Error ? error.message : "Não foi possível carregar os produtos"}</p></div>
+          <div>
+            <p className="alert">
+              {error instanceof Error
+                ? error.message
+                : "Não foi possível carregar os produtos"}
+            </p>
+          </div>
         ) : homeProducts.flash.length > 0 ? (
           <CarrosselOffers
             titleHidden={false}
@@ -136,13 +138,19 @@ const Home = () => {
             button={true}
           />
         ) : null}
-        
+
         <BannerCarrossel banners={offersPromo} className="banner_offers" />
-        
+
         {isPending ? (
-          <SkeletonSlider slidesNumber={slidesToShow}/>
+          <SkeletonSlider slidesNumber={slidesToShow} />
         ) : isError ? (
-          <div><p className="alert">{error instanceof Error ? error.message : "Não foi possível carregar os produtos"}</p></div>
+          <div>
+            <p className="alert">
+              {error instanceof Error
+                ? error.message
+                : "Não foi possível carregar os produtos"}
+            </p>
+          </div>
         ) : homeProducts.flash.length > 0 ? (
           <CarrosselOffers
             titleHidden={false}
@@ -163,11 +171,17 @@ const Home = () => {
             button={true}
           />
         ) : null}
-        
+
         {isPending ? (
-          <SkeletonSlider slidesNumber={slidesToShow}/>
+          <SkeletonSlider slidesNumber={slidesToShow} />
         ) : isError ? (
-          <div><p className="alert">{error instanceof Error ? error.message : "Não foi possível carregar os produtos"}</p></div>
+          <div>
+            <p className="alert">
+              {error instanceof Error
+                ? error.message
+                : "Não foi possível carregar os produtos"}
+            </p>
+          </div>
         ) : homeProducts.flash.length > 0 ? (
           <CarrosselOffers
             titleHidden={false}

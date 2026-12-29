@@ -251,6 +251,15 @@
 .product-page .product-card-main .slider-modal .info-slide .btn-add-to-cart:hover {
     background-color: #a8892a;
 }
+.product-page .product-card-main .slider-modal .info-slide .btn-add-to-cart:disabled {
+    background-color: #a8892a;
+}
+.product-page .product-card-main .slider-modal .info-slide .btn-add-to-cart.added:disabled {
+    background-color: transparent;
+    border: 1px solid #f9cb40;
+    color: #f9cb40;
+    cursor: auto;
+}
 .product-page .product-card-main .slider-modal .mySwiper {
     grid-area: mySwiper;
     width: 100%;
@@ -603,6 +612,15 @@
 .product-page .product-card-main .product-info .add-to-cart:hover {
     background-color: #012B29;
     color: #f9cb40;
+}
+.product-page .product-card-main .product-info .add-to-cart:disabled {
+    background-color: #012B29;
+    color: #f9cb40;
+}
+.product-page .product-card-main .product-info .add-to-cart.added:disabled {
+    background-color: #fff;
+    color: #047973;
+    border: 2px solid #047973;
 }
 .product-page .product-card-main .product-info .exchange-policy {
     color: #047973;

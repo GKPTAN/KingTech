@@ -8,10 +8,9 @@ import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import { useProductService } from "@/services/productService";
 
-import { CardMode } from "@/types/products";
+import { CardMode } from "@/types/Products/products";
 
-import type { SelectedFilters } from "@/types/products";
-
+import type { SelectedFilters } from "@/types/Products/products";
 
 import Filter from "@/components/layout/Filter";
 import PaginationNavbar from "@/components/layout/pages/PaginationNavbar";
@@ -23,17 +22,18 @@ import "@/style/responsive/pages/departments/DepartmentPage.responsive.css";
 
 enum ViewMode {
   GRID = "grid",
-  LIST = "list"
+  LIST = "list",
 }
 
 const ResultSearch = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [typeView, setTypeView] = useState<ViewMode>(ViewMode.GRID);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
-  
+
   const term = searchParams.get("q")?.trim() ?? "";
   const requestedPage = Number(searchParams.get("page") ?? "1");
-  const currentPage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const currentPage =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
   let widthWindow = useWidthWindow();
   const productsPerPage = typeView === ViewMode.LIST ? 8 : 20;
@@ -48,7 +48,7 @@ const ResultSearch = () => {
 
     if (result.error) {
       throw new Error(result.message);
-    };
+    }
 
     return result.data;
   };
@@ -62,7 +62,8 @@ const ResultSearch = () => {
       selectedFilters,
     ],
     enabled: term.length >= 2,
-    queryFn: () => fetchSearchPage(currentPage, productsPerPage, selectedFilters),
+    queryFn: () =>
+      fetchSearchPage(currentPage, productsPerPage, selectedFilters),
   });
 
   const filterProductsQuery = useQuery({
@@ -71,13 +72,14 @@ const ResultSearch = () => {
     queryFn: () => fetchSearchPage(1, 20, {}),
   });
 
-  const normalizeSubcategory = (value: string) => value
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "")
-  .toLowerCase()
-  .replace(/_/g, " ")
-  .trim()
-  .replace(/\s+/g, " ");
+  const normalizeSubcategory = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/_/g, " ")
+      .trim()
+      .replace(/\s+/g, " ");
 
   const products = searchQuery.data?.products ?? [];
   const productsForFilters = filterProductsQuery.data?.products ?? [];
@@ -96,28 +98,36 @@ const ResultSearch = () => {
   const productSubcategories = new Set(
     productsForFilters.map((product) => {
       const matchedSubcategory = allSubcategories.find(
-        (subcategory) => subcategory.slug === product.subcategory || normalizeSubcategory(subcategory.name) === normalizeSubcategory(product.subcategory)
+        (subcategory) =>
+          subcategory.slug === product.subcategory ||
+          normalizeSubcategory(subcategory.name) ===
+            normalizeSubcategory(product.subcategory),
       );
 
-      return normalizeSubcategory(matchedSubcategory?.name ?? product.subcategory);
-    })
+      return normalizeSubcategory(
+        matchedSubcategory?.name ?? product.subcategory,
+      );
+    }),
   );
 
   const filtersToShow = categoryFilters.filter((filterGroup) => {
     if (filterGroup.departments === "all") return true;
 
-    const filterSubcategories = Array.isArray(filterGroup.departments) ?
-    filterGroup.departments : [filterGroup.departments];
+    const filterSubcategories = Array.isArray(filterGroup.departments)
+      ? filterGroup.departments
+      : [filterGroup.departments];
 
-    return filterSubcategories.some((subcategory) => productSubcategories.has(normalizeSubcategory(subcategory)));
+    return filterSubcategories.some((subcategory) =>
+      productSubcategories.has(normalizeSubcategory(subcategory)),
+    );
   });
 
   const changeView = (view: ViewMode) => {
     setTypeView(view);
-    
+
     if (term) {
-      setSearchParams({ q: term, page: "1"});
-    };
+      setSearchParams({ q: term, page: "1" });
+    }
   };
 
   const changePage = (page: number) => {
@@ -148,7 +158,7 @@ const ResultSearch = () => {
         <div className="banner">
           <img src="/image/banner1.webp" alt="banner de promoção" />
         </div>
-        
+
         <div className="catalog">
           <div className="view-options">
             <p className="quantity-products">
@@ -186,12 +196,14 @@ const ResultSearch = () => {
                   key={filterCategory.category + idx}
                   category={filterCategory.category}
                   filters={filterCategory.filters}
-                  selectedValues={selectedFilters[filterCategory.category] ?? []}
+                  selectedValues={
+                    selectedFilters[filterCategory.category] ?? []
+                  }
                   onToggleFilter={(value) =>
                     toggleFilter(filterCategory.category, value)
                   }
                 />
-              ))
+              )),
             )}
           </aside>
           <div
@@ -200,36 +212,49 @@ const ResultSearch = () => {
             }`}
           >
             {searchQuery.isPending && (
-              <ClipLoader className="load_animation" color="#25967f" speedMultiplier={0.7} size={100} />
-            )}
-            {products.length > 0 ? ( products.map((product) => (
-              <ProductCard
-                key={product.id}
-                mode={typeView === ViewMode.GRID ? CardMode.PORTRAIT : CardMode.LIST}
-                name={product.name}
-                id={product.id}
-                img={product.img}
-                prevPrice={product.prevPrice ?? null}
-                price={product.price ?? 0}
-                alt={product.name}
-                button={false}
+              <ClipLoader
+                className="load_animation"
+                color="#25967f"
+                speedMultiplier={0.7}
+                size={100}
               />
-            ))) : searchQuery.isPending ? null : (
-              <p style={{textAlign: "center"}}>Nenhum produto encontrado para "{term}".</p>
+            )}
+            {products.length > 0 ? (
+              products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  mode={
+                    typeView === ViewMode.GRID
+                      ? CardMode.PORTRAIT
+                      : CardMode.LIST
+                  }
+                  name={product.name}
+                  id={product.id}
+                  img={product.img}
+                  prevPrice={product.prevPrice ?? null}
+                  price={product.price ?? 0}
+                  alt={product.name}
+                  button={false}
+                />
+              ))
+            ) : searchQuery.isPending ? null : (
+              <p style={{ textAlign: "center" }}>
+                Nenhum produto encontrado para "{term}".
+              </p>
             )}
           </div>
-            {totalPages > 0 && (
-              <PaginationNavbar
-                pages={pages}
-                onPageChange={changePage}
-                disablePrev={currentPage === 1}
-                disableNext={currentPage >= totalPages}
-              />
-            )}
+          {totalPages > 0 && (
+            <PaginationNavbar
+              pages={pages}
+              onPageChange={changePage}
+              disablePrev={currentPage === 1}
+              disableNext={currentPage >= totalPages}
+            />
+          )}
         </div>
       </main>
     </section>
-  )
-}
+  );
+};
 
-export default ResultSearch
+export default ResultSearch;

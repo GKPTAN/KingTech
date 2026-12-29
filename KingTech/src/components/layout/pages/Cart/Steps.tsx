@@ -8,8 +8,7 @@ import { GiConfirmed } from "react-icons/gi";
 
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
-import { CartSteps } from "@/types/steps";
-
+import { CartSteps } from "@/types/Cart/steps";
 
 interface StepsProps {
   currentStep: number;
@@ -33,32 +32,44 @@ const Steps = ({ currentStep }: StepsProps) => {
 
   return (
     <div className="steps">
-      <div className={`step ${currentStep === CartSteps.BASKET ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.BASKET ? "active" : ""}`}
+      >
         <RiShoppingBasketFill size={sizeIcon} />
         <p>Cesta</p>
       </div>
       <div className="divisor"></div>
-      <div className={`step ${currentStep === CartSteps.ADDRESS ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.ADDRESS ? "active" : ""}`}
+      >
         <TiLocation size={sizeIcon} />
         <p>Endereço</p>
       </div>
       <div className="divisor"></div>
-      <div className={`step ${currentStep === CartSteps.DELIVERY ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.DELIVERY ? "active" : ""}`}
+      >
         <TbTruckDelivery size={sizeIcon} />
         <p>Entrega</p>
       </div>
       <div className="divisor"></div>
-      <div className={`step ${currentStep === CartSteps.IDENTIFICATION ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.IDENTIFICATION ? "active" : ""}`}
+      >
         <HiMiniIdentification size={sizeIcon} />
         <p>Identificação</p>
       </div>
       <div className="divisor"></div>
-      <div className={`step ${currentStep === CartSteps.PAYMENT ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.PAYMENT ? "active" : ""}`}
+      >
         <BiMoney size={sizeIcon} />
         <p>Pagamento</p>
       </div>
       <div className="divisor"></div>
-      <div className={`step ${currentStep === CartSteps.CONFIRMATION ? "active" : ""}`}>
+      <div
+        className={`step ${currentStep === CartSteps.CONFIRMATION ? "active" : ""}`}
+      >
         <GiConfirmed size={sizeIcon} />
         <p>Confirmação</p>
       </div>

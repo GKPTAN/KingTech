@@ -5,3 +5,10 @@ export const favoriteParamsSchema = z.object({
 });
 
 export type FavoriteParams = z.infer<typeof favoriteParamsSchema>;
+
+export const updateCartQuantitySchema = z.object({
+  quantity: z.coerce.number()
+    .int()
+    .min(1)
+    .max(99),
+});

@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Swiper, type SwiperClass, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination } from "swiper/modules";
 import { RiCloseFill, RiShoppingBasketFill } from "react-icons/ri";
+import { RingLoader } from "react-spinners";
+import { TbBasketCheck } from "react-icons/tb";
 
 import { useCart } from "@/hooks/useCart";
 import { useWidthWindow } from "@/hooks/useWindowWidth";
@@ -24,7 +26,9 @@ const ImageSlideModal = ({ images, onClose, price, alt, product_quantity, produc
   const [image, setImage] = useState(0);
   let widthWindow = useWidthWindow();
   const swiperRef = useRef<SwiperClass | null>(null);
-  const { addProduct, isAdding } = useCart();
+  const { addProduct, isAdding, isProductInCart } = useCart();
+
+  const productIsInCart = isProductInCart(product_id);
 
   return (
     <div className="slider-modal">
@@ -57,11 +61,25 @@ const ImageSlideModal = ({ images, onClose, price, alt, product_quantity, produc
         <span className="price-product">R$ {price.toLocaleString("pt-BR", {minimumFractionDigits: 2})}</span>
         <Button 
           type="button"
-          nameAction="Adicionar à cesta"
-          className="btn-add-to-cart"
-          disabled={isAdding || product_quantity <= 0}
+          nameAction={
+            isAdding ? ""
+              : productIsInCart ?
+                "adicionado à cesta"
+                : "Adicionar à cesta"
+          }
+          className={`btn-add-to-cart ${productIsInCart ? "added" : ""}`}
+          disabled={isAdding || productIsInCart || product_quantity <= 0}
           onClick={() => addProduct(product_id)}
-          icon={<RiShoppingBasketFill size={widthWindow > 425 ? 30 : 20} />}
+          icon={
+            isAdding ? 
+            <RingLoader
+              color="#fff"
+              size={widthWindow > 425 ? 30 : 20}
+              aria-label="Loading Spinner"
+            /> : productIsInCart ? 
+                  <TbBasketCheck size={widthWindow > 425 ? 30 : 20}/>
+                : <RiShoppingBasketFill size={widthWindow > 425 ? 30 : 20} />
+          }
         />
       </div>
       <Swiper

@@ -6,7 +6,7 @@ import { validateDataRegister } from "@/utils/validateData";
 
 import { useAuth } from "@/context/useAuth";
 
-import type { UserDataRegister } from "@/types/userData";
+import type { UserDataRegister } from "@/types/User/userData";
 import type { ErrorApiResponse } from "@/types/api";
 
 import CustomInput from "@/components/layout/form/CustomInput";
@@ -17,7 +17,9 @@ import styles from "@/style/pages/auth/Registro.module.css";
 
 type gender = "masculino" | "feminino" | "binary" | "non-binary" | "outros";
 
-type FormErrors = Partial<Record<keyof UserDataRegister | "confirm_password", string>>;
+type FormErrors = Partial<
+  Record<keyof UserDataRegister | "confirm_password", string>
+>;
 type ErrorApi = Partial<ErrorApiResponse>;
 
 const Registro = () => {
@@ -73,8 +75,8 @@ const Registro = () => {
       gender,
       date_birth,
       email,
-      password
-    }
+      password,
+    };
 
     console.log("Dados sendo enviados: ", userData);
 
@@ -83,7 +85,7 @@ const Registro = () => {
     if (typeof validation === "object") {
       setDisabled(false);
       setError({
-        [validation.field]: validation.message || "campo inválido"
+        [validation.field]: validation.message || "campo inválido",
       });
       return validation;
     }
@@ -94,23 +96,23 @@ const Registro = () => {
 
     if (result.error) {
       setDisabled(false);
-      console.log("Campo que deu erro: ", result.field)
+      console.log("Campo que deu erro: ", result.field);
       if (result.field === "email") {
         setErrorApi({
           field: result.field,
-          message: result.message
+          message: result.message,
         });
       } else if (result.field === "password") {
         setErrorApi({
           field: result.field,
-          message: result.message
-        })
+          message: result.message,
+        });
       }
     } else {
       setDisabled(false);
       setRegisterConfirmed(true);
       setErrorApi({});
-    };
+    }
 
     return result;
   };
@@ -144,7 +146,7 @@ const Registro = () => {
           classname={styles.registro_form}
           disabled={disabled || registerConfirmed} // disabled || registerConfirmed
         >
-          <CustomInput 
+          <CustomInput
             errorZod={error.full_name}
             className={styles.input_container}
             type="text"
@@ -153,9 +155,7 @@ const Registro = () => {
             placeholder="Nome Completo"
             required
           />
-          <CustomInput
-            errorZod={error.gender}
-          >
+          <CustomInput errorZod={error.gender}>
             <Select
               id="gender"
               options={options}
@@ -164,7 +164,7 @@ const Registro = () => {
             />
           </CustomInput>
 
-          <CustomInput 
+          <CustomInput
             errorZod={error.date_birth}
             className={styles.input_container}
             type="text"
@@ -181,7 +181,7 @@ const Registro = () => {
             }}
             required
           />
-          <CustomInput 
+          <CustomInput
             errorZod={error.email}
             errorApi={errorApi.field === "email" ? errorApi.message : undefined}
             className={styles.input_container}
@@ -192,11 +192,15 @@ const Registro = () => {
             maxLength={255}
             required
           />
-          <CustomInput 
+          <CustomInput
             errorZod={error.password}
-            errorApi={errorApi.field === "password" ? errorApi.message : undefined}
+            errorApi={
+              errorApi.field === "password" ? errorApi.message : undefined
+            }
             className={styles.input_container}
-            type={!error.password && !error.confirm_password ? "password" : "text"}
+            type={
+              !error.password && !error.confirm_password ? "password" : "text"
+            }
             name="password"
             id="pass"
             placeholder="Senha"
@@ -204,13 +208,20 @@ const Registro = () => {
             maxLength={16}
             required
           />
-          <span className={styles.info} onClick={() => setShowModal(true)}><GoInfo /></span>
+          <span className={styles.info} onClick={() => setShowModal(true)}>
+            <GoInfo />
+          </span>
           {showModal && (
             <main className={styles.modal_overlay}>
-              <article className={styles.modal_content} onClick={() => setShowModal(false)}>
+              <article
+                className={styles.modal_content}
+                onClick={() => setShowModal(false)}
+              >
                 <h3>Requisitos para a senha:</h3>
                 <ul>
-                  <li>É recomendado que a sua senha deva ter números e simbolos</li>
+                  <li>
+                    É recomendado que a sua senha deva ter números e simbolos
+                  </li>
                   <li>É recomendado ter letras maiúsculas e minúsculas</li>
                   <li>não coloque informações pessoais!</li>
                   <li>Nunca compartilhe a sua senha!</li>
@@ -220,7 +231,7 @@ const Registro = () => {
               </article>
             </main>
           )}
-          <CustomInput 
+          <CustomInput
             errorZod={error.confirm_password}
             className={styles.input_container}
             type={!error.confirm_password ? "password" : "text"}
@@ -235,21 +246,26 @@ const Registro = () => {
         <p>
           Já tem uma conta? <Link to="/account/login">Faça Login</Link>
         </p>
-        <Form onSubmit={handleConfirm} buttonAction="Confirmar" classname={registerConfirmed ? styles.confirm_form : styles.hidden} disabled={disabled}>
-            <h2>código de confirmação</h2>
-            <input 
-              type="text"
-              name="code"
-              id="code_confirm"
-              onKeyDown={(e) => {
-                if (!/[0-9]|Tab|Backspace|Delete|Arrow/.test(e.key)) {
-                  e.preventDefault();
-                };
-              }}
-              maxLength={6}
-              placeholder="Código de confirmação" 
-              required
-            />
+        <Form
+          onSubmit={handleConfirm}
+          buttonAction="Confirmar"
+          classname={registerConfirmed ? styles.confirm_form : styles.hidden}
+          disabled={disabled}
+        >
+          <h2>código de confirmação</h2>
+          <input
+            type="text"
+            name="code"
+            id="code_confirm"
+            onKeyDown={(e) => {
+              if (!/[0-9]|Tab|Backspace|Delete|Arrow/.test(e.key)) {
+                e.preventDefault();
+              }
+            }}
+            maxLength={6}
+            placeholder="Código de confirmação"
+            required
+          />
         </Form>
       </section>
     </>

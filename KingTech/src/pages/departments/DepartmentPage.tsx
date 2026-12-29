@@ -10,10 +10,10 @@ import { useWidthWindow } from "@/hooks/useWindowWidth";
 
 import { useProductService } from "@/services/productService";
 
-import { CardMode } from "@/types/products";
+import { CardMode } from "@/types/Products/products";
 
 import type { Department } from "@/data/departmentsData";
-import type { SelectedFilters } from "@/types/products";
+import type { SelectedFilters } from "@/types/Products/products";
 
 import Button from "@/components/layout/Button";
 import PaginationNavbar from "@/components/layout/pages/PaginationNavbar";
@@ -267,15 +267,12 @@ const DepartmentPage = () => {
                 <button onClick={() => setShowFiltersMobile((prev) => !prev)}>
                   <MdClose size={30} style={{ verticalAlign: "middle" }} />
                 </button>
-                <Button 
-                  nameAction="Filtrar" 
-                  onClick={applyMobileFilters}
-                />
+                <Button nameAction="Filtrar" onClick={applyMobileFilters} />
               </div>
             )}
-            <Button 
-              nameAction="Limpar Filtros" 
-              className="clear-filters" 
+            <Button
+              nameAction="Limpar Filtros"
+              className="clear-filters"
               onClick={clearFilters}
             />
             {filtersToShow.map((filterGroup, idx) =>

@@ -1,4 +1,8 @@
-import type { CategoryFilters, DepartmentsData, Product } from "@/types/products";
+import type {
+  CategoryFilters,
+  DepartmentsData,
+  Product,
+} from "@/types/Products/products";
 
 export const departmentsData = {
   "Computadores e acessórios": {
@@ -38,7 +42,7 @@ export const departmentsData = {
       { id: 5, name: "Projetores", slug: "projetores" },
     ],
   },
-  "Gaming": {
+  Gaming: {
     id: 4,
     subcategories: [
       { id: 1, name: "Consoles", slug: "consoles" },
@@ -89,21 +93,21 @@ export const departmentsData = {
       },
     ],
   },
-  "Eletrodomésticos": {
+  Eletrodomésticos: {
     id: 7,
     subcategories: [
       { id: 1, name: "Aspirador de pó", slug: "aspirador_de_po" },
       { id: 2, name: "Cafeteiras", slug: "cafeteiras" },
     ],
   },
-  "Wearables": {
+  Wearables: {
     id: 8,
     subcategories: [
       { id: 1, name: "Fitness Trackers", slug: "fitness_trackers" },
       { id: 2, name: "Óculos inteligentes", slug: "oculos_inteligentes" },
     ],
   },
-  "Automotivo": {
+  Automotivo: {
     id: 9,
     subcategories: [
       { id: 1, name: "Sistemas de Navegação", slug: "sistemas_de_navegacao" },
@@ -155,7 +159,8 @@ export const departmentsData = {
 
 export type Department = keyof typeof departmentsData;
 
-export type Subcategory = typeof departmentsData[Department]["subcategories"][number]["slug"];
+export type Subcategory =
+  (typeof departmentsData)[Department]["subcategories"][number]["slug"];
 
 export const categoryFilters: CategoryFilters[] = [
   {
@@ -257,7 +262,7 @@ export const product: Product = {
   },
   section: {
     department: "Computadores e acessórios",
-    subcategory: "componentes_de_hardware"
+    subcategory: "componentes_de_hardware",
   },
   tags: ["Super desconto", "Top ofertas", "Campeão de vendas", ""],
   img: [
@@ -281,22 +286,26 @@ export const product: Product = {
     {
       id: 1,
       title: "Arquitetura",
-      information: "Com a arquitetura da AMD RDNA™ 4, experimente aceleradores de traçado de raios e de IA poderosos, maior qualidade visual para streaming e gravação de vídeo, tudo com o apoio de otimizações contínuas do software AMD. Esta é a atualização que manterá seu sistema rápido e atualizado por muitos anos.",
+      information:
+        "Com a arquitetura da AMD RDNA™ 4, experimente aceleradores de traçado de raios e de IA poderosos, maior qualidade visual para streaming e gravação de vídeo, tudo com o apoio de otimizações contínuas do software AMD. Esta é a atualização que manterá seu sistema rápido e atualizado por muitos anos.",
     },
     {
       id: 2,
       title: "Resolução",
-      information: "Tecnologias avançadas de geração de frames e de upscaling com tecnologia de aprendizado de máquina de ponta chegam ao AMD FidelityFX™ Super Resolution 42.  Experimente novos níveis de imersão durante o aumento das suas taxas de frames em títulos compatíveis.",
+      information:
+        "Tecnologias avançadas de geração de frames e de upscaling com tecnologia de aprendizado de máquina de ponta chegam ao AMD FidelityFX™ Super Resolution 42.  Experimente novos níveis de imersão durante o aumento das suas taxas de frames em títulos compatíveis.",
     },
     {
       id: 3,
       title: "Traçado de raios realista",
-      information: "Os poderosos aceleradores de traçado de raios na placa de vídeo AMD Radeon™ RX Série 9000 trazem níveis impressionantes de detalhes para iluminação, sombras e reflexos em jogos compatíveis.",
+      information:
+        "Os poderosos aceleradores de traçado de raios na placa de vídeo AMD Radeon™ RX Série 9000 trazem níveis impressionantes de detalhes para iluminação, sombras e reflexos em jogos compatíveis.",
     },
     {
       id: 4,
       title: "Streaming",
-      information: "Com um novo mecanismo AMD Radiance Display™ e mecanismo de mídia avançado, experimente gravação e streaming de nível profissional como nunca antes. Entregue uma qualidade visual avançada para a sua comunidade durante streamings e gravações com taxas de bit mais baixas, assim você pode focar mais na sua jogada.",
+      information:
+        "Com um novo mecanismo AMD Radiance Display™ e mecanismo de mídia avançado, experimente gravação e streaming de nível profissional como nunca antes. Entregue uma qualidade visual avançada para a sua comunidade durante streamings e gravações com taxas de bit mais baixas, assim você pode focar mais na sua jogada.",
     },
   ],
   content: [
@@ -306,22 +315,26 @@ export const product: Product = {
       title: "Apresentamos a AMD Radeon™ RX 9060 XT",
       text: "As placas de vídeo AMD Radeon™ RX 9060 XT foram projetadas para proporcionar tudo o que você precisa para garantir jogos ultrarrápidos, com recursos visuais de alto nível e recursos prontos para o futuro turbinados com IA.",
       imgLg: "/image/introduction.avif",
-      imgSm: "https://www.amd.com/content/dam/amd/en/images/products/desktops/3269802-radeon-ryzen-products.png",
+      imgSm:
+        "https://www.amd.com/content/dam/amd/en/images/products/desktops/3269802-radeon-ryzen-products.png",
     },
     {
       layout_type: "layout_5",
       category: "architecture",
       title: "Arquitetura AMD RDNA™ 4 ",
       text: "Feita para jogadores",
-      imgLg: "https://www.amd.com/content/dam/amd/en/images/backgrounds/abstract/2922918-red-vertical-light-beams-bg.jpg",
-      imgSm: "https://www.amd.com/content/dam/amd/en/images/products/processors/2922918-rdna-chip-cropped.png",
+      imgLg:
+        "https://www.amd.com/content/dam/amd/en/images/backgrounds/abstract/2922918-red-vertical-light-beams-bg.jpg",
+      imgSm:
+        "https://www.amd.com/content/dam/amd/en/images/products/processors/2922918-rdna-chip-cropped.png",
     },
     {
       layout_type: "layout_5",
       category: "ultrafast",
       title: "Tudo de que você precisa para jogos ultrarrápidos",
       text: "Quer você precise de taxas de atualização ultra-altas para eSports ou de todas as configurações para explorar seus mundos favoritos, as placas de vídeo AMD Radeon™ RX Série 9000 oferecem tudo de que você precisa para executar jogos ultrarrápidos. Turbine sua experiência com a AMD HYPR-RX1 e libere o verdadeiro potencial da GPU Radeon™ RX, aproveitando as forças combinadas das tecnologias avançadas de super-resolução, geração de frames e redução de latência.",
-      imgLg: "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
+      imgLg:
+        "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
       imgSm: "",
     },
     {
@@ -329,15 +342,18 @@ export const product: Product = {
       category: "perfomance",
       title: "AMD HYPR-RX com AMD Fluid Motion Frames 2.1",
       text: "Desempenho instantâneo para todos os seus jogos",
-      imgLg: "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
+      imgLg:
+        "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
       imgSm: "/image/perfomance.png",
     },
     {
       layout_type: "layout_5",
       category: "quality",
-      title: "1440p nativo Ultra - Em média 46% mais rápida que a RX 7600 XT em mais de 30 jogos (16GB)",
+      title:
+        "1440p nativo Ultra - Em média 46% mais rápida que a RX 7600 XT em mais de 30 jogos (16GB)",
       text: "",
-      imgLg: "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
+      imgLg:
+        "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-side-black-center-bg.jpg",
       imgSm: "/image/quality.png",
     },
     {
@@ -345,7 +361,8 @@ export const product: Product = {
       category: "realismo",
       title: "Traçado de raios realista",
       text: "Os poderosos aceleradores de traçado de raios na placa de vídeo AMD Radeon™ RX Série 9000 trazem níveis impressionantes de detalhes para iluminação, sombras e reflexos em jogos compatíveis.",
-      imgLg: "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-center-glow.jpg",
+      imgLg:
+        "https://www.amd.com/content/dam/amd/en/images/backgrounds/colors/red-center-glow.jpg",
       imgSm: "/image/realismo.png",
     },
     {
@@ -373,11 +390,12 @@ export const product: Product = {
   descount_pix: "25%",
   price_pix: 2483.24,
   specs: {
-    "Nome": "AMD Radeon™ RX 9060 XT",
-    "Familia": "Radeon RX",
-    "Série": "Radeon RX 9000 Series",
+    Nome: "AMD Radeon™ RX 9060 XT",
+    Familia: "Radeon RX",
+    Série: "Radeon RX 9000 Series",
     "Tipo de placa": "Desktop",
-    "Suporte a SO": "Windows 10 - 64-Bit Edition , Windows 11 - 64-Bit Edition , Linux x86 64-Bit",
+    "Suporte a SO":
+      "Windows 10 - 64-Bit Edition , Windows 11 - 64-Bit Edition , Linux x86 64-Bit",
     "Conector de energia adicional": "1x8-Pin",
     "Unidades de computação": "32",
     "Aumento da frequência": "Até 3130 Mhz",
@@ -388,14 +406,19 @@ export const product: Product = {
     "Desempenho da precisão de pico único (vetor FP32)": "25.6 TFLOPs",
     "Desempenho da precisão de meio pico (vetor FP16)": "51.3 TFLOPs",
     "Desempenho da precisão de meio pico (matriz FP16)": "103 TFLOPs",
-    "Desempenho da precisão de meio pico (matriz FP16) com dispersão estruturada": "205 TFLOPs",
-    "Desempenho de pico de precisão de 8 bits (matriz FP8) (E5M2, E4M3)": "205 TFLOPs",
-    "Desempenho da precisão de pico de 8 bits (matriz FP8) com dispersão estruturada (E5M2, E4M3)": "410 TFLOPs",
+    "Desempenho da precisão de meio pico (matriz FP16) com dispersão estruturada":
+      "205 TFLOPs",
+    "Desempenho de pico de precisão de 8 bits (matriz FP8) (E5M2, E4M3)":
+      "205 TFLOPs",
+    "Desempenho da precisão de pico de 8 bits (matriz FP8) com dispersão estruturada (E5M2, E4M3)":
+      "410 TFLOPs",
     "Desempenho máximo de precisão de 8 bits (matriz INT8)": "205 TOPs",
-    "Desempenho de precisão de pico de 8 bits (matriz INT8) com dispersão estruturada": "410 TOPs",
+    "Desempenho de precisão de pico de 8 bits (matriz INT8) com dispersão estruturada":
+      "410 TOPs",
     "Desempenho máximo de precisão de 4 bits (matriz INT4)": "410 TOPs",
-    "Desempenho de precisão de pico de 4 bits (matriz INT4) com dispersão estruturada": "821 TOPs",
-    "ROPs": "64",
+    "Desempenho de precisão de pico de 4 bits (matriz INT4) com dispersão estruturada":
+      "821 TOPs",
+    ROPs: "64",
     "Processadores de streaming": "2048",
     "Unidades de textura": "128",
     "Contagem de transistor": "29.7 B",
@@ -416,8 +439,9 @@ export const product: Product = {
     "AV1 Encode": "Sim",
     "DisplayPort™": "2.1a",
     "HDMI™": "2.1b",
-    "Tecnologias compatíveis": "AMD Software Adrenalin Edition , AMD FidelityFX™ Super Resolution 4 , AMD Fluid Motion Frames , AMD Noise Suppression , AMD Radeon™ Super Resolution , AMD Smart Access Memory , AMD Smart Access Video , AMD Privacy View , AMD Radeon™ Boost , AMD Enhanced Sync Technology , AMD FreeSync™ Technology , AMD Radeon™ Chill , AMD Virtual Super Resolution , AMD Radeon™ Anti-Lag 2 , AMD Radeon™ Image Sharpening 2",
-    "TPP": "1641",
+    "Tecnologias compatíveis":
+      "AMD Software Adrenalin Edition , AMD FidelityFX™ Super Resolution 4 , AMD Fluid Motion Frames , AMD Noise Suppression , AMD Radeon™ Super Resolution , AMD Smart Access Memory , AMD Smart Access Video , AMD Privacy View , AMD Radeon™ Boost , AMD Enhanced Sync Technology , AMD FreeSync™ Technology , AMD Radeon™ Chill , AMD Virtual Super Resolution , AMD Radeon™ Anti-Lag 2 , AMD Radeon™ Image Sharpening 2",
+    TPP: "1641",
     "Densidade de TPP": "8.52",
   },
   review_comments: [
@@ -501,5 +525,5 @@ export const product: Product = {
       comment: "Cumpre o prometido, Vou comprar outros produtos da mesma marca",
     },
   ],
-  created_at: "25/01/2026"
+  created_at: "25/01/2026",
 };

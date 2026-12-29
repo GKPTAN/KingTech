@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { useState } from "react";
 
-import { ReviewSortOrder } from "@/types/filters";
+import { ReviewSortOrder } from "@/types/Filters/filters";
 
 import Select from "@/components/layout/form/Select";
 
@@ -10,16 +10,17 @@ interface ReviewFiltersProps {
 }
 
 const options = [
-  {value: ReviewSortOrder.RECENT, label: "Mais recentes"},
-  {value: ReviewSortOrder.HIGH, label: "Maior nota"},
-  {value: ReviewSortOrder.LOW, label: "Menor nota"},
-]
+  { value: ReviewSortOrder.RECENT, label: "Mais recentes" },
+  { value: ReviewSortOrder.HIGH, label: "Maior nota" },
+  { value: ReviewSortOrder.LOW, label: "Menor nota" },
+];
 
 const ReviewFilters = ({ onFilterChange }: ReviewFiltersProps) => {
-  const [selected, setSelected] = useState<ReviewSortOrder>(ReviewSortOrder.RECENT);
+  const [selected, setSelected] = useState<ReviewSortOrder>(
+    ReviewSortOrder.RECENT,
+  );
 
   const handleChange = (value: string | number) => {
-
     if (typeof value === "number") {
       return;
     }
@@ -32,9 +33,12 @@ const ReviewFilters = ({ onFilterChange }: ReviewFiltersProps) => {
   return (
     <div className="filters-wrapper">
       <label htmlFor="review-filter">Ordenar por:</label>
-      <Select 
+      <Select
         id="review-filter"
-        nameDefault={options.find((opt) => opt.value === selected)?.label || "Mais recentes"}
+        nameDefault={
+          options.find((opt) => opt.value === selected)?.label ||
+          "Mais recentes"
+        }
         options={options}
         onChange={handleChange}
       />
@@ -42,4 +46,4 @@ const ReviewFilters = ({ onFilterChange }: ReviewFiltersProps) => {
   );
 };
 
-export default ReviewFilters
+export default ReviewFilters;

@@ -1,4 +1,4 @@
-import { Link, Outlet, useMatch, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CgProfile } from "react-icons/cg";
 import { LiaShoppingBasketSolid } from "react-icons/lia";
 import { MdStarRate } from "react-icons/md";
@@ -15,7 +15,13 @@ import styles from "@/style/pages/auth/Dashboard.module.css";
 const Dashboard = () => {
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const isProfilePage = useMatch("/account/dashboard/profile");
+  const { pathname } = useLocation();
+  
+  const isDashboardChildPage =
+    pathname === "/account/dashboard/profile" ||
+    pathname.startsWith("/account/dashboard/profile/") ||
+    pathname === "/account/dashboard/orders" ||
+    pathname.startsWith("/account/dashboard/orders/");
 
   const handleLogout = async () => {
     await logout();
@@ -24,7 +30,7 @@ const Dashboard = () => {
 
   return (
     <>
-      {!isProfilePage && (
+      {!isDashboardChildPage && (
         <div className={styles.dashboard}>
           <ul className={styles.options}>
             <AdminOnly>
@@ -37,7 +43,8 @@ const Dashboard = () => {
               <Link to="/account/dashboard/profile">Perfil</Link>
             </li>
             <li className={styles.option}>
-              <LiaShoppingBasketSolid size={40} /> Meus pedidos
+              <LiaShoppingBasketSolid size={40} />
+              <Link to="/account/dashboard/orders">Meus pedidos</Link>
             </li>
             <li className={styles.option}>
               <MdStarRate size={40} /> Avaliações

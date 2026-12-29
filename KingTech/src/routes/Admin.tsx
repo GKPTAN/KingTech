@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { FaChartBar ,FaChevronRight, FaChevronUp } from "react-icons/fa";
+import { FaChartBar, FaChevronRight, FaChevronUp } from "react-icons/fa";
 import { MdArrowBack, MdBarChart } from "react-icons/md";
 import { TfiSettings } from "react-icons/tfi";
 
@@ -9,7 +9,7 @@ import { validateProductData } from "@/utils/validateData";
 
 import { useAuth } from "@/context/useAuth";
 
-import type { CreateProduct } from "@/types/products";
+import type { CreateProduct } from "@/types/Products/products";
 import type { createProductInput } from "@/utils/validateData";
 import type { MainInfo } from "@/components/layout/form/MainInformation";
 import type { UploadedFile } from "@/components/layout/form/ImageUploader";
@@ -24,7 +24,11 @@ import MainInformation from "@/components/layout/form/MainInformation";
 import SpecsManager from "@/components/layout/form/SpecsManager";
 import Variants from "@/components/layout/form/Variants";
 
-import { type Department, departmentsData, type Subcategory } from "@/data/departmentsData";
+import {
+  type Department,
+  departmentsData,
+  type Subcategory,
+} from "@/data/departmentsData";
 
 import "@/style/Admin.css";
 
@@ -45,7 +49,13 @@ const Admin = () => {
   const { setGlobalMessage, setGlobalStatus } = useAuth();
   const { createProduct, uploadProductImages } = useProductService();
 
-  const { register, trigger, getValues, formState: { errors }, reset } = useForm<CreateProduct>({
+  const {
+    register,
+    trigger,
+    getValues,
+    formState: { errors },
+    reset,
+  } = useForm<CreateProduct>({
     shouldUnregister: false,
     defaultValues: {
       brand: "",
@@ -66,15 +76,14 @@ const Admin = () => {
       variants: [],
       main_informations: [],
       specs: {},
-    }
-  })
+    },
+  });
 
   const toggleTab = async (tab: string) => {
     setActiveTab(activeTab === tab ? null : tab);
   };
 
   const handleCreateSubmit = async () => {
-    
     setDisabled(true);
     const validHookForm = await trigger();
 
@@ -86,8 +95,8 @@ const Admin = () => {
       }, 7000);
       return {
         message: "Por favor, preencha os campos obrigatórios",
-        error: true
-      }
+        error: true,
+      };
     }
 
     const dataForm = getValues();
@@ -99,16 +108,22 @@ const Admin = () => {
       quantity: dataForm.quantity ?? "",
       prev_price: dataForm.prev_price === null ? "" : dataForm.prev_price,
       descount: dataForm.descount === null ? "" : dataForm.descount,
-      price_in_card_store: dataForm.price_in_card_store === null ? "" : dataForm.price_in_card_store,
-      price_part_in_card_store: dataForm.price_part_in_card_store === null ? "" : dataForm.price_part_in_card_store,
+      price_in_card_store:
+        dataForm.price_in_card_store === null
+          ? ""
+          : dataForm.price_in_card_store,
+      price_part_in_card_store:
+        dataForm.price_part_in_card_store === null
+          ? ""
+          : dataForm.price_part_in_card_store,
       price_pix: dataForm.price_pix === null ? "" : dataForm.price_pix,
       descount_pix: dataForm.descount_pix === null ? "" : dataForm.descount_pix,
       department: department,
       subcategory: subcategory,
       tags: tags,
       images: productImages,
-      specs: specs
-    }
+      specs: specs,
+    };
 
     const validateZod = await validateProductData(dataToValidate);
 
@@ -124,13 +139,18 @@ const Admin = () => {
       setGlobalMessage(validateZod.message);
       setErrorZod({
         [validateZod.field]: validateZod.message || "campo inválido",
-      })
+      });
       return validateZod;
     }
 
-    setGlobalMessage("Enviando as imagens para o servidor, isso pode levar alguns segundos dependendo do tamanho das imagens...");
+    setGlobalMessage(
+      "Enviando as imagens para o servidor, isso pode levar alguns segundos dependendo do tamanho das imagens...",
+    );
 
-    const resultUpload = await uploadProductImages(productImages, dataForm.code);
+    const resultUpload = await uploadProductImages(
+      productImages,
+      dataForm.code,
+    );
 
     if (resultUpload.error) {
       setDisabled(false);
@@ -139,7 +159,7 @@ const Admin = () => {
       return resultUpload;
     }
 
-    console.log("Urls vindo do backend: ",resultUpload.urls);
+    console.log("Urls vindo do backend: ", resultUpload.urls);
 
     const payloadFinal: CreateProduct = {
       brand: dataForm.brand,
@@ -148,18 +168,24 @@ const Admin = () => {
       quantity: Number(dataForm.quantity),
       prev_price: dataForm.prev_price ? Number(dataForm.prev_price) : null,
       descount: dataForm.descount ? Number(dataForm.descount) : null,
-      price_in_card_store: dataForm.price_in_card_store ? Number(dataForm.price_in_card_store) : null,
-      price_part_in_card_store: dataForm.price_part_in_card_store ? Number(dataForm.price_part_in_card_store) : null,
+      price_in_card_store: dataForm.price_in_card_store
+        ? Number(dataForm.price_in_card_store)
+        : null,
+      price_part_in_card_store: dataForm.price_part_in_card_store
+        ? Number(dataForm.price_part_in_card_store)
+        : null,
       price_pix: dataForm.price_pix ? Number(dataForm.price_pix) : null,
-      descount_pix: dataForm.descount_pix ? Number(dataForm.descount_pix) : null,
+      descount_pix: dataForm.descount_pix
+        ? Number(dataForm.descount_pix)
+        : null,
       department: department as Department,
       subcategory: subcategory as Subcategory,
       tags: tags,
       images: resultUpload.urls,
       variants: variants,
       main_informations: mainInfo,
-      specs: specs
-    }
+      specs: specs,
+    };
 
     const result = await createProduct(payloadFinal);
 
@@ -182,31 +208,45 @@ const Admin = () => {
     setDisabled(false);
 
     return result;
-  }
+  };
 
   return (
     <>
       <header>
-        <Button 
+        <Button
           type="button"
           nameAction=""
-          icon={<MdArrowBack color="#f9cb40" size={40}/>}
+          icon={<MdArrowBack color="#f9cb40" size={40} />}
           onClick={() => window.history.back()}
         />
         <div className="info">
-          <h1>Painel Administrativo <TfiSettings className="setting_icon" /></h1>
-          <p>Bem-vindo ao painel de administração da loja. Gerencie seus produtos e acompanhe o desempenho do seu negócio.</p>
+          <h1>
+            Painel Administrativo <TfiSettings className="setting_icon" />
+          </h1>
+          <p>
+            Bem-vindo ao painel de administração da loja. Gerencie seus produtos
+            e acompanhe o desempenho do seu negócio.
+          </p>
         </div>
       </header>
       <main className="adminTech_page">
         {/* SEÇÃO 1: Gerenciamento Direto do Estoque/Produtos */}
         <section className="manager_products">
           <h2>Gerenciar Produtos</h2>
-      
+
           <div className="manager_options">
             {/* Opção: Cadastrar Produto */}
             <div className="create_product">
-              <h3 onClick={() => toggleTab("create")}>Cadastrar produto <span>{activeTab === "create" ? <FaChevronUp /> : <FaChevronRight />}</span></h3>
+              <h3 onClick={() => toggleTab("create")}>
+                Cadastrar produto{" "}
+                <span>
+                  {activeTab === "create" ? (
+                    <FaChevronUp />
+                  ) : (
+                    <FaChevronRight />
+                  )}
+                </span>
+              </h3>
               {activeTab === "create" && (
                 <Form
                   classname="form_create"
@@ -217,7 +257,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.brand}
                     errorHookForm={errors.brand}
-                    register={register("brand", {required: "A marca é obrigatória"})}
+                    register={register("brand", {
+                      required: "A marca é obrigatória",
+                    })}
                     type="text"
                     id="brand"
                     placeholder="Marca**"
@@ -225,7 +267,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.name}
                     errorHookForm={errors.name}
-                    register={register("name", {required: "O nome é obrigatório"})}
+                    register={register("name", {
+                      required: "O nome é obrigatório",
+                    })}
                     type="text"
                     id="name"
                     placeholder="Nome do produto**"
@@ -233,7 +277,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.code}
                     errorHookForm={errors.code}
-                    register={register("code", {required: "O código do produto é obrigatório"})}
+                    register={register("code", {
+                      required: "O código do produto é obrigatório",
+                    })}
                     type="text"
                     id="code"
                     placeholder="Código do produto**"
@@ -241,7 +287,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.quantity}
                     errorHookForm={errors.quantity}
-                    register={register("quantity", {required: "A quantidade é obrigatória"})}
+                    register={register("quantity", {
+                      required: "A quantidade é obrigatória",
+                    })}
                     type="number"
                     id="quantity"
                     placeholder="Quantidade de produtos disponíveis**"
@@ -256,13 +304,13 @@ const Admin = () => {
                     list="departments-list"
                     value={department}
                     onChange={(e) => {
-                        setDepartment(e.target.value as Department)
-                        setSubcategory("");
+                      setDepartment(e.target.value as Department);
+                      setSubcategory("");
                     }}
                   />
                   <datalist id="departments-list">
                     {Object.keys(departmentsData).map((dept) => (
-                      <option key={dept} value={dept}/>
+                      <option key={dept} value={dept} />
                     ))}
                   </datalist>
                   <CustomInput
@@ -275,38 +323,42 @@ const Admin = () => {
                     list="subcategories-list"
                     value={subcategory}
                     onChange={(e) => {
-                        setSubcategory(e.target.value as Subcategory);
+                      setSubcategory(e.target.value as Subcategory);
                     }}
                     disabled={!department}
                   />
                   <datalist id="subcategories-list">
-                    {department && departmentsData[department as Department]?.subcategories.map((sub) => (
-                      <option key={sub.id} value={sub.slug}>
-                        {sub.name}
-                      </option>
-                    ))}
+                    {department &&
+                      departmentsData[
+                        department as Department
+                      ]?.subcategories.map((sub) => (
+                        <option key={sub.id} value={sub.slug}>
+                          {sub.name}
+                        </option>
+                      ))}
                   </datalist>
-                  <CustomInput
-                    errorZod={errorZod.tags}
-                  >
-                    <AddTags tags={tags} setTags={setTags}/>
+                  <CustomInput errorZod={errorZod.tags}>
+                    <AddTags tags={tags} setTags={setTags} />
                   </CustomInput>
-                  <CustomInput
-                    errorZod={errorZod.images}
-                  >
-                    <ImageUploader images={productImages} setImages={setProductImages}/>
+                  <CustomInput errorZod={errorZod.images}>
+                    <ImageUploader
+                      images={productImages}
+                      setImages={setProductImages}
+                    />
                   </CustomInput>
-                  <CustomInput
-                    errorZod={errorZod.variants}
-                  >
-                    <Variants savedVariants={variants} setSavedVariants={setVariants}/>
+                  <CustomInput errorZod={errorZod.variants}>
+                    <Variants
+                      savedVariants={variants}
+                      setSavedVariants={setVariants}
+                    />
                   </CustomInput>
-                  <CustomInput
-                    errorZod={errorZod.main_informations}
-                  >
-                    <MainInformation savedMainInfo={mainInfo} setSavedMainInfo={setMainInfo}/>
+                  <CustomInput errorZod={errorZod.main_informations}>
+                    <MainInformation
+                      savedMainInfo={mainInfo}
+                      setSavedMainInfo={setMainInfo}
+                    />
                   </CustomInput>
-      
+
                   <CustomInput
                     errorZod={errorZod.prev_price}
                     errorHookForm={errors.prev_price}
@@ -330,7 +382,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.price_in_card_store}
                     errorHookForm={errors.price_in_card_store}
-                    register={register("price_in_card_store", {required: "Campo obrigatório"})}
+                    register={register("price_in_card_store", {
+                      required: "Campo obrigatório",
+                    })}
                     type="number"
                     id="price_in_card_store"
                     placeholder="Preço no cartão da loja ou demais cartões**"
@@ -340,7 +394,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.price_part_in_card_store}
                     errorHookForm={errors.price_part_in_card_store}
-                    register={register("price_part_in_card_store", {required: "Campo obrigatório"})}
+                    register={register("price_part_in_card_store", {
+                      required: "Campo obrigatório",
+                    })}
                     type="number"
                     id="price_part_in_card_store"
                     placeholder="Preço total no cartão quando é parcelado**"
@@ -350,7 +406,9 @@ const Admin = () => {
                   <CustomInput
                     errorZod={errorZod.price_pix}
                     errorHookForm={errors.price_pix}
-                    register={register("price_pix", {required: "Campo obrigatório"})}
+                    register={register("price_pix", {
+                      required: "Campo obrigatório",
+                    })}
                     type="number"
                     id="price_pix"
                     placeholder="Preço no Pix**"
@@ -367,36 +425,55 @@ const Admin = () => {
                     min={1}
                     max={100}
                   />
-                  <CustomInput
-                    errorZod={errorZod.specs}
-                  >
-                    <SpecsManager
-                      specs={specs}
-                      setSpecs={setSpecs}
-                    />
+                  <CustomInput errorZod={errorZod.specs}>
+                    <SpecsManager specs={specs} setSpecs={setSpecs} />
                   </CustomInput>
                 </Form>
               )}
             </div>
             {/* Opção: Atualizar Produto */}
             <div className="update_product">
-              <h3 onClick={() => toggleTab("update")}>Atualizar produto <span>{activeTab === "update" ? <FaChevronUp /> : <FaChevronRight />}</span></h3>
+              <h3 onClick={() => toggleTab("update")}>
+                Atualizar produto{" "}
+                <span>
+                  {activeTab === "update" ? (
+                    <FaChevronUp />
+                  ) : (
+                    <FaChevronRight />
+                  )}
+                </span>
+              </h3>
             </div>
             {/* Opção: Remover Produto */}
             <div className="remove_product">
-              <h3 onClick={() => toggleTab("remove")}>Remover produto <span>{activeTab === "remove" ? <FaChevronUp /> : <FaChevronRight />}</span></h3>
+              <h3 onClick={() => toggleTab("remove")}>
+                Remover produto{" "}
+                <span>
+                  {activeTab === "remove" ? (
+                    <FaChevronUp />
+                  ) : (
+                    <FaChevronRight />
+                  )}
+                </span>
+              </h3>
             </div>
           </div>
         </section>
         {/* SEÇÃO 2: Análise e Dados da Loja */}
         <section className="performance_analysis">
-          <h2><FaChartBar style={{verticalAlign: "middle"}} /> Análise de Desempenho</h2>
-      
+          <h2>
+            <FaChartBar style={{ verticalAlign: "middle" }} /> Análise de
+            Desempenho
+          </h2>
+
           <div>
             {/* Opção: Relatórios */}
             <article>
-              <p>Visualizar métricas de vendas, faturamento e produtos mais vendidos.</p>
-              <MdBarChart size={80}/>
+              <p>
+                Visualizar métricas de vendas, faturamento e produtos mais
+                vendidos.
+              </p>
+              <MdBarChart size={80} />
               <p>Sem Dados Disponíveis</p>
             </article>
           </div>

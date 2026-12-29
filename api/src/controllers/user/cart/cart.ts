@@ -46,6 +46,10 @@ type CartActionReply = FastifyReply<{
   Reply: SucessResponse | ErrorResponse;
 }>;
 
+interface UpdateCartQuantityBody {
+  quantity: number;
+}
+
 export const addCartController = async (
   request: CartRequest,
   reply: CartActionReply,
@@ -123,10 +127,14 @@ export const getCartController = async (
 
     if (cartError) throw cartError;
 
-    const validCartRows = (cartRows ?? []).filter(
-      (row): row is { product_id: string; quantity: number } =>
-        row.product_id !== null,
-    );
+    const validCartRows = (cartRows ?? []).flatMap((row) => {
+      if (row.product_id === null) return [];
+
+      return [{
+        product_id: row.product_id,
+        quantity: row.quantity ?? 1,
+      }]; 
+    });
 
     if (validCartRows.length === 0) {
       return reply.status(200).send({
@@ -187,6 +195,148 @@ export const getCartController = async (
       error: true,
       technicalError: false,
       message: "Não foi possível carregar a cesta.",
+    });
+  }
+};
+
+export const removeCartController = async (
+  request: CartRequest,
+  reply: CartActionReply,
+  supabase: SupabaseClient<Database>,
+) => {
+  const { product_id } = request.params;
+
+  try {
+    const { error } = await supabase
+      .from("cart")
+      .delete()
+      .eq("user_id", request.user.id)
+      .eq("product_id", product_id);
+
+    if (error) throw error;
+
+    return reply.status(200).send({
+      error: false,
+      technicalError: false,
+      message: "Produto removido da cesta.",
+    });
+  } catch (error) {
+    console.error("Erro ao remover produto da cesta:", error);
+
+    return reply.status(500).send({
+      error: true,
+      technicalError: false,
+      message: "Não foi possível remover o produto da cesta.",
+    });
+  }
+};
+
+export const removeAllCartController = async (
+  request: FastifyRequest,
+  reply: CartActionReply,
+  supabase: SupabaseClient<Database>,
+) => {
+  try {
+    const { error } = await supabase
+      .from("cart")
+      .delete()
+      .eq("user_id", request.user.id);
+
+    if (error) throw error;
+
+    return reply.status(200).send({
+      error: false,
+      technicalError: false,
+      message: "Todos os produtos foram removidos da cesta.",
+    });
+  } catch (error) {
+    console.error("Erro ao remover todos os produtos da cesta:", error);
+
+    return reply.status(500).send({
+      error: true,
+      technicalError: false,
+      message: "Não foi possível remover todos os produtos da cesta.",
+    });
+  }
+};
+
+export const updateCartQuantityController = async (
+  request: FastifyRequest<{
+    Params: CartParams;
+    Body: UpdateCartQuantityBody;
+  }>,
+  reply: CartActionReply,
+  supabase: SupabaseClient<Database>,
+) => {
+  try {
+    const { quantity } = request.body;
+    const { product_id } = request.params;
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+      return reply.status(400).send({
+        error: true,
+        technicalError: false,
+        message: "Quantidade inválida.",
+      });
+    }
+
+    const { data: product, error: productError } = await supabase
+      .from("products")
+      .select("quantity")
+      .eq("id", product_id)
+      .maybeSingle();
+
+    if (productError) throw productError;
+
+    if (!product) {
+      return reply.status(404).send({
+        error: true,
+        technicalError: false,
+        message: "Produto não encontrado.",
+      });
+    }
+
+    if (
+      product.quantity !== null &&
+      quantity > product.quantity
+    ) {
+      return reply.status(409).send({
+        error: true,
+        technicalError: false,
+        message: "Quantidade solicitada maior que o estoque.",
+      });
+    }
+
+    const { data: updatedCart, error: cartError } = await supabase
+      .from("cart")
+      .update({ quantity })
+      .eq("user_id", request.user.id)
+      .eq("product_id", product_id)
+      .select("product_id")
+      .maybeSingle();
+
+    if (cartError) throw cartError;
+
+    if (!updatedCart) {
+      return reply.status(404).send({
+        error: true,
+        technicalError: false,
+        message: "Produto não está na cesta.",
+      });
+    }
+
+    return reply.status(200).send({
+      error: false,
+      technicalError: false,
+      message: "Quantidade atualizada.",
+    });
+  } catch (error) {
+    console.error("Erro ao atualizar quantidade da cesta:", error);
+
+    return reply.status(500).send({
+      error: true,
+      technicalError: false,
+      message: "Não foi possível atualizar a quantidade.",
     });
   }
 };

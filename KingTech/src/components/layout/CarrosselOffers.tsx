@@ -10,10 +10,10 @@ import SliderSlick from "react-slick";
 
 import { useWidthWindow } from "@/hooks/useWindowWidth";
 
-import { CardMode } from "@/types/products";
+import { CardMode } from "@/types/Products/products.js";
 
 import type { ArrowProps } from "./banners/BannerCarrossel.tsx";
-import type { Product } from "@/types/products";
+import type { Product } from "@/types/Products/products.js";
 
 import AdminOnly from "../AdminOnly.js";
 import ProductCard from "./ProductCard";
@@ -50,7 +50,7 @@ export type ProductCarrossel = Pick<Product, "id" | "name"> & {
   alt: string;
   prevPrice: number | null;
   price: number;
-}
+};
 
 // const _productsd = [
 //   {
