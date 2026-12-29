@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { departmentsData } from "../../data/departmentsData";
+import { departmentsData } from "../../data/departmentsData.js";
 
 // schema para a rota display/product
 
